@@ -228,4 +228,76 @@ export const bookRecommendations = {
       'The Attention mechanism',
     ],
   },
+  "Ordinary Men": {
+    recommender: 'Michael Nielsen',
+    note: 'Recommended by Michael Nielsen',
+  },
+  "You Can Just Do Things": {
+    recommender: 'Michael Nielsen',
+    note: 'Recommended by Michael Nielsen',
+  },
+  "The Blind Watchmaker": {
+    recommender: 'Michael Nielsen',
+    note: 'Recommended by Michael Nielsen',
+  },
+  "Judgment at Tokyo": {
+    recommender: 'Michael Nielsen',
+    note: 'Recommended by Michael Nielsen',
+  },
+  "If Anyone Builds It, Everyone Dies": {
+    recommender: 'Michael Nielsen',
+    note: 'Recommended by Michael Nielsen',
+  },
+  "The Importance of Being Earnest": {
+    recommender: 'Michael Nielsen',
+    note: 'Recommended by Michael Nielsen',
+  },
+  "Why We Die": {
+    recommender: 'Michael Nielsen',
+    note: 'Recommended by Michael Nielsen',
+  },
+  "The Most Good You Can Do": {
+    recommender: 'Michael Nielsen',
+    note: 'Recommended by Michael Nielsen',
+  },
+  "Can't Hurt Me": {
+    recommender: 'Michael Nielsen',
+    note: 'Recommended by Michael Nielsen',
+  },
+  "Houston, We Have a Narrative": {
+    recommender: 'Michael Nielsen',
+    note: 'Recommended by Michael Nielsen',
+  },
+  "In Search of Identity": {
+    recommender: 'Michael Nielsen',
+    note: 'Recommended by Michael Nielsen',
+  },
+  "Greenlights": {
+    recommender: 'Michael Nielsen',
+    note: 'Recommended by Michael Nielsen',
+  },
+  "Walt Disney": {
+    recommender: 'Michael Nielsen',
+    note: 'Recommended by Michael Nielsen',
+  },
+  "Liftoff": {
+    recommender: 'Michael Nielsen',
+    note: 'Recommended by Michael Nielsen',
+  },
+  "LeMay": {
+    recommender: 'Michael Nielsen',
+    note: 'Recommended by Michael Nielsen',
+  },
+  "Better": {
+    recommender: 'Michael Nielsen',
+    note: 'Recommended by Michael Nielsen',
+  },
+  "The Man from the Future": {
+    recommender: 'Michael Nielsen',
+    note: 'Recommended by Michael Nielsen',
+  },
+  "The Wisdom of Crowds": {
+    recommender: 'Michael Nielsen',
+    note: 'Recommended by Michael Nielsen',
+  },
 };

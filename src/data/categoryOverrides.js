@@ -169,6 +169,22 @@ export const categoryOverrides = {
   'Socialism: Utopian and Scientific': 'Politics',
   'Cracking the Class Code': 'Sociology',
   'Beyond Belief': 'Science',
+  'Ordinary Men': 'History',
+  'You Can Just Do Things': 'Personal Development',
+  'The Blind Watchmaker': 'Science',
+  'Judgment at Tokyo': 'History',
+  'If Anyone Builds It, Everyone Dies': 'Artificial Intelligence',
+  'The Importance of Being Earnest': 'Fiction',
+  'Why We Die': 'Science',
+  'The Most Good You Can Do': 'Philosophy',
+  "Can't Hurt Me": 'Memoir',
+  'Houston, We Have a Narrative': 'Science',
+  'In Search of Identity': 'Memoir',
+  'Greenlights': 'Memoir',
+  'Walt Disney': 'Biography',
+  'Liftoff': 'Business',
+  'LeMay': 'Military History',
+  'Better': 'Health',
 };
 
 export const summaryOverrides = {
