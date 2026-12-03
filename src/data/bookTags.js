@@ -266,4 +266,9 @@ export const bookTags = {
   "Liftoff": ["SpaceX", "Elon Musk", "Rockets", "Startups"],
   "LeMay": ["Air Power", "World War II", "Cold War", "Generals"],
   "Better": ["Medicine", "Performance", "Surgery", "Healthcare"],
+  "Healthy Brain, Happy Life": ["Neuroscience", "Exercise", "Memory", "Brain Health"],
+  "The Phoenix Encounter Method": ["Leadership", "Strategy", "Disruption", "Management"],
+  "Coding Kids": ["Big Tech", "Education", "Computer Science", "AI"],
+  "The Predictive Enterprise": ["Supply Chain", "AI", "Manufacturing", "Procurement"],
+  "The Essential Drucker": ["Management", "Leadership", "Organizations", "Classics"],
 };

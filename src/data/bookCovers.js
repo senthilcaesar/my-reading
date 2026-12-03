@@ -1202,4 +1202,9 @@ export const bookCovers = {
   "Liftoff": "https://images-na.ssl-images-amazon.com/images/P/0062979981.01.LZZZZZZZ.jpg",
   "LeMay": "https://images-na.ssl-images-amazon.com/images/P/1621572994.01.LZZZZZZZ.jpg",
   "Better": "https://images-na.ssl-images-amazon.com/images/P/0312427654.01.LZZZZZZZ.jpg",
+  "Healthy Brain, Happy Life": "https://images-na.ssl-images-amazon.com/images/P/0062366793.01.LZZZZZZZ.jpg",
+  "The Phoenix Encounter Method": "https://images-na.ssl-images-amazon.com/images/P/1264257635.01.LZZZZZZZ.jpg",
+  "Coding Kids": "https://images-na.ssl-images-amazon.com/images/P/0393881946.01.LZZZZZZZ.jpg",
+  "The Predictive Enterprise": "https://images-na.ssl-images-amazon.com/images/P/1394370512.01.LZZZZZZZ.jpg",
+  "The Essential Drucker": "https://images-na.ssl-images-amazon.com/images/P/0061345016.01.LZZZZZZZ.jpg",
 };

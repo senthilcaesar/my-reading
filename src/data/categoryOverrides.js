@@ -185,6 +185,11 @@ export const categoryOverrides = {
   'Liftoff': 'Business',
   'LeMay': 'Military History',
   'Better': 'Health',
+  'Healthy Brain, Happy Life': 'Health',
+  'The Phoenix Encounter Method': 'Business',
+  'Coding Kids': 'Education',
+  'The Predictive Enterprise': 'Business',
+  'The Essential Drucker': 'Business',
 };
 
 export const summaryOverrides = {
