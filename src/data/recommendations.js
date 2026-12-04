@@ -3,6 +3,10 @@
  * Add your recommendations here manually.
  */
 export const bookRecommendations = {
+  'Buffett: The Making of an American Capitalist': {
+    recommender: 'Bill Gates',
+    note: 'Recommended by Bill Gates',
+  },
   'The Path to Power': {
     recommender: 'Sam Altman',
     note: 'Recommended by Sam Altman',
