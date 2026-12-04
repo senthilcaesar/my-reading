@@ -18,11 +18,10 @@ import { memo, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import TechStackModal from './TechStackModal';
 import OpenLibraryBadge from './OpenLibraryBadge';
-import { scrollToTop } from '../utils/smoothScroll';
 
 const MotionBox = motion(Box);
 
-function Header({ bookCount, showSearch, searchQuery, onSearchChange }) {
+function Header({ bookCount, showSearch, searchQuery, onSearchChange, onReset }) {
   const { colorMode, toggleColorMode } = useColorMode();
   const { isOpen, onOpen, onClose } = useDisclosure();
   const [scrolled, setScrolled] = useState(false);
@@ -149,7 +148,8 @@ function Header({ bookCount, showSearch, searchQuery, onSearchChange }) {
               userSelect="none"
               cursor="pointer"
               textAlign="center"
-              onClick={() => scrollToTop(0)}
+              onClick={onReset}
+              title="Back to the full collection"
               _hover={{ color: 'accentPrimary' }}
               noOfLines={1}
               flex={1}

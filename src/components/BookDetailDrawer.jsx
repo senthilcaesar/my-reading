@@ -11,12 +11,13 @@ import {
   Heading,
   Text,
   Image,
+  Link,
   List,
   ListItem,
   Wrap,
   WrapItem,
 } from "@chakra-ui/react";
-import { ExternalLink, NotebookPen, Sparkles } from "lucide-react";
+import { ExternalLink, FileText, NotebookPen, ThumbsUp } from "lucide-react";
 import { motion } from "framer-motion";
 import { getCategoryStyles } from "../utils/categoryStyles";
 
@@ -41,7 +42,7 @@ export default function BookDetailDrawer({ book, isOpen, onClose }) {
   const noteText = book.recommendationNote || (book.recommender ? `Recommended by ${book.recommender}` : null);
 
   return (
-    <Drawer isOpen={isOpen} onClose={onClose} placement="right" size="md">
+    <Drawer isOpen={isOpen} onClose={onClose} placement="right" size="lg">
       <DrawerOverlay backdropFilter="blur(6px)" />
       {/* The whole drawer scrolls as one panel. When only the body scrolled,
           a tall header (long title) left little room, and the wheel did nothing
@@ -135,10 +136,9 @@ export default function BookDetailDrawer({ book, isOpen, onClose }) {
         >
           {noteText && (
             <Box
-              bg="rgba(176,141,87,0.12)"
+              bg="recBg"
               borderWidth="1px"
-              borderColor="rgba(176,141,87,0.3)"
-              _dark={{ bg: "rgba(0,242,255,0.12)", borderColor: "rgba(0,242,255,0.3)" }}
+              borderColor="recBorder"
               borderRadius="xl"
               p={3.5}
               mb={4}
@@ -155,22 +155,11 @@ export default function BookDetailDrawer({ book, isOpen, onClose }) {
                 alignItems="center"
                 justifyContent="center"
               >
-                <Sparkles size={18} />
+                <ThumbsUp size={18} />
               </Box>
-              <Box>
-                <Text
-                  fontSize="xs"
-                  textTransform="uppercase"
-                  fontWeight="bold"
-                  letterSpacing="wider"
-                  color="textSecondary"
-                >
-                  Curated Recommendation
-                </Text>
-                <Text fontSize="sm" fontWeight="semibold" color="textPrimary">
-                  {noteText}
-                </Text>
-              </Box>
+              <Text fontFamily="'Faculty Glyphic', serif" fontSize="md" color="textPrimary">
+                {noteText}
+              </Text>
             </Box>
           )}
 
@@ -251,6 +240,43 @@ export default function BookDetailDrawer({ book, isOpen, onClose }) {
                   </List>
                 )}
               </Box>
+            </Box>
+          )}
+
+          {book.citedPapers?.length > 0 && (
+            <Box mt={6} fontFamily="'Inter', sans-serif">
+              <Text
+                fontSize="xs"
+                fontWeight="semibold"
+                textTransform="uppercase"
+                letterSpacing="wider"
+                color="textSecondary"
+                mb={2.5}
+              >
+                Papers cited in the book
+              </Text>
+              <List spacing={2}>
+                {book.citedPapers.map((paper) => (
+                  <ListItem key={paper.url} display="flex" alignItems="flex-start" gap={2.5}>
+                    <Box color="accentPrimary" flexShrink={0} mt={0.5}>
+                      <FileText size={16} />
+                    </Box>
+                    <Link
+                      href={paper.url}
+                      isExternal
+                      fontSize="sm"
+                      color="textPrimary"
+                      lineHeight="tall"
+                      _hover={{ color: "accentPrimary", textDecoration: "underline" }}
+                    >
+                      {paper.title}
+                      <Box as="span" display="inline-block" ml={1.5} verticalAlign="middle" color="textSecondary">
+                        <ExternalLink size={12} />
+                      </Box>
+                    </Link>
+                  </ListItem>
+                ))}
+              </List>
             </Box>
           )}
 

@@ -11,6 +11,7 @@ import AskDrawer from './components/AskDrawer';
 import NewspaperBackground from './components/NewspaperBackground';
 import NoResults from './components/NoResults';
 import BackToTop from './components/BackToTop';
+import BooksTableModal from './components/BooksTableModal';
 import NowReadingTag from './components/NowReadingTag';
 import {
   books as initialBooks,
@@ -127,6 +128,28 @@ function App() {
   }, [filteredBooks, selectedCategory, selectedRecommender, debouncedSearchQuery]);
   const handleExportAll = useCallback(() => downloadBooksCsv(initialBooks, 'books-all'), []);
 
+  // "View as table" in the Export menu: the same CSV, shown as a dataframe-style
+  // table. It shows the books on screen, or the whole collection when unfiltered.
+  const isFiltered = Boolean(selectedCategory || selectedRecommender || debouncedSearchQuery);
+  const { isOpen: isTableOpen, onOpen: onOpenTable, onClose: onCloseTable } = useDisclosure();
+  const [tableView, setTableView] = useState(null);
+  const handleViewTable = useCallback(() => {
+    setTableView(
+      isFiltered
+        ? {
+            books: filteredBooks,
+            title: 'Shown books',
+            fileName: ['books', selectedCategory, selectedRecommender, debouncedSearchQuery]
+              .filter(Boolean)
+              .map(slugify)
+              .filter(Boolean)
+              .join('-'),
+          }
+        : { books: initialBooks, title: 'All books', fileName: 'books-all' },
+    );
+    onOpenTable();
+  }, [isFiltered, filteredBooks, selectedCategory, selectedRecommender, debouncedSearchQuery, onOpenTable]);
+
   // "Ask the Library about …" from the no-results screen: open Ask and run the query.
   const [askRequest, setAskRequest] = useState(null);
   const handleAskAbout = useCallback(
@@ -136,6 +159,19 @@ function App() {
     },
     [onOpenAsk],
   );
+
+  // Clicking the "Book Collection" title: back to the landing page — no search or
+  // filters, the original book order, scrolled to the top.
+  const resetAtRef = useRef(0);
+  const handleReset = useCallback(() => {
+    resetAtRef.current = Date.now();
+    setSearchQuery('');
+    setSelectedCategory('');
+    setSelectedRecommender('');
+    setBooksList(initialBooks);
+    document.activeElement?.blur?.();
+    scrollToTop(0);
+  }, []);
 
   const clearFilters = useCallback(() => {
     setSelectedCategory('');
@@ -197,6 +233,8 @@ function App() {
       firstRender.current = false;
       return;
     }
+    // A reset scrolls to the very top itself; don't pull it back to the grid.
+    if (Date.now() - resetAtRef.current < 1000) return;
     const grid = gridRef.current;
     if (!grid) return;
     const headerHeight = document.querySelector('header')?.offsetHeight ?? 64;
@@ -215,6 +253,7 @@ function App() {
           showSearch={!controlsInView}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
+          onReset={handleReset}
         />
         <NowReadingTag onBookSelect={handleBookSelect} />
         <BookOfTheDay />
@@ -235,9 +274,10 @@ function App() {
             onShuffle={handleShuffle}
             onRoulette={handleOpenRoulette}
             onAsk={ASK_ENABLED ? onOpenAsk : undefined}
-            isFiltered={Boolean(selectedCategory || selectedRecommender || debouncedSearchQuery)}
+            isFiltered={isFiltered}
             onExportView={handleExportView}
             onExportAll={handleExportAll}
+            onViewTable={handleViewTable}
           />
           </Box>
           <Box ref={gridRef}>
@@ -254,6 +294,16 @@ function App() {
       </Box>
       <BackToTop visible={!controlsInView} />
       <BookDetailDrawer book={selectedBook} isOpen={isOpen} onClose={onClose} />
+      {tableView && (
+        <BooksTableModal
+          isOpen={isTableOpen}
+          onClose={onCloseTable}
+          books={tableView.books}
+          title={tableView.title}
+          fileName={tableView.fileName}
+          onBookSelect={handleBookSelect}
+        />
+      )}
       <BookRouletteModal
         key={rouletteSession}
         isOpen={isRouletteOpen}

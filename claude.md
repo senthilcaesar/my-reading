@@ -44,7 +44,8 @@ src/
 │   ├── BookCard.jsx             # Individual card + HighlightText component; exports getCategoryStyles
 │   ├── BookDetailDrawer.jsx     # Right-side Chakra Drawer with full book details + "Visit Link" button
 │   ├── NoResults.jsx            # Empty state: says what didn't match; Show all matches / Ask the Library about "…" / Clear
-│   └── TechStackModal.jsx       # Chakra Modal listing the tech stack
+│   ├── TechStackModal.jsx       # Chakra Modal listing the tech stack
+│   └── BooksTableModal.jsx      # Export → "View as table": the CSV as a dataframe-style table
 │
 ├── data/
 │   ├── csvString.js             # Raw CSV exported as `csvData` (486 KB — do NOT edit manually)
@@ -78,6 +79,7 @@ All colors are **semantic tokens** that auto-switch between light and dark mode.
 - Body → `'Inter', sans-serif`
 - Book of the Day banner → `'Libre Baskerville', serif`
 - Reading notes in `BookDetailDrawer` → `'Inter', sans-serif`
+- "Recommended by …" line in `BookDetailDrawer` → `'Faculty Glyphic', serif`
 - App title → `'Franklin Gothic', serif`
 
 Google Fonts are loaded externally (check `index.html`).
@@ -126,6 +128,7 @@ This is the most nuanced part — read carefully before changing.
 - Lenis is started once in `main.jsx` (`autoRaf`). It eases mouse-wheel/trackpad scrolling of the page; touch stays native, and it switches itself off for `prefers-reduced-motion`.
 - Wheel events inside `[role="dialog"]`, `[role="menu"]` or `[data-lenis-prevent]` are left to the browser, so drawers, modals and menus scroll on their own. Add `data-lenis-prevent` to any new inner scroll area.
 - While an `aria-modal` drawer/modal is open, Lenis is stopped so the page behind it can't scroll.
+- Chakra's scroll lock (`blockScrollOnMount`) only runs for the first open modal and blocks wheel/touch outside it — so anything opened *on top* (e.g. `BookDetailDrawer` from `BooksTableModal`) can't scroll. `BooksTableModal` therefore turns it off and sets `overflow: hidden` on `<html>` itself; do the same for any modal that opens another drawer/modal over it.
 - Programmatic scrolls go through `scrollToTop(y)` (not `window.scrollTo`) so they use the same easing. `window.scrollY` and scroll listeners keep working, because Lenis moves the real scroll position.
 
 ---
@@ -185,6 +188,7 @@ csvString.js  →  parsedBooks.js  →  App.jsx (booksList state)
 
 - Once the page's search box scrolls out of view (IntersectionObserver in `App.jsx`), the title is replaced by a compact search box sharing the same `searchQuery`; when that box scrolls back into view while the header box has focus, the cursor is handed to it, so only one search box shows. Changing the search/filters while deep in the list scrolls the results' start up under the header.
 
+- Clicking the "Book Collection" title calls `onReset` (`handleReset` in `App.jsx`): clears search, category and People's Picks, restores the original book order and scrolls to the top
 - Sticky with glassmorphism (`backdropFilter: blur(16px)`)
 - Shrinks padding on scroll (`scrolled` state via `window.scrollY`)
 - Animated amber underline expands on scroll
@@ -209,6 +213,7 @@ csvString.js  →  parsedBooks.js  →  App.jsx (booksList state)
 - Category: `<Select>` with sorted `Array.from(categories)`
 - Shuffle: amber CTA button calls `onShuffle` in App
 - Export menu: CSV of the shown books (category + People's Picks + search combined) or of all books. The Ask drawer has a matching "Download CSV" for all its results. Both use `src/utils/exportCsv.js` (columns: Title, Author, Category, Recommended by, Link, Description; UTF-8 BOM for Excel)
+- Export menu also has "View as table": `BooksTableModal.jsx` shows the same CSV (`CSV_COLUMNS`) as a full-screen dataframe-style table — row index, sortable headers, a Category dropdown plus Title and Author searches (all combined; searches are case/accent-insensitive), "rows × columns" shape, 200 rows at a time, Download CSV (of exactly what's shown) in the footer. Clicking a title opens `BookDetailDrawer` on top of the table. Shows the filtered books, or all books when nothing is filtered. Built to the `dataviz` skill: stat tiles, then a single-hue "Books by category" bar chart (`chartBar` token, validated against the app's own surfaces) whose bars filter the table below. Rules are in the comment at the top of the file
 
 ### `BookCard.jsx`
 
@@ -221,7 +226,9 @@ csvString.js  →  parsedBooks.js  →  App.jsx (booksList state)
 
 - Chakra `<Drawer placement="right">` rendered once in `App.jsx`; `selectedBook` state + `useDisclosure` control it
 - Shows category badge, title, author, tags, full summary; footer has Close + "Visit Link" (external)
+- "Recommended by …" card uses the dusty-blue `recBg`/`recBorder` tokens (complements the orange accents)
 - An optional `readingNote` (set in `recommendations.js`, e.g. who suggested the book) shows under the cover in a yellow callout (`noteBg`/`noteBorder`/`noteIcon` tokens) with a notebook icon; an optional `readingNotePoints` array is listed as bullets under it
+- An optional `citedPapers` array (`[{ title, url }]`, also in `recommendations.js`) shows below that as a "Papers cited in the book" list of external links
 - The "Surprise Me" button in `Controls.jsx` picks a random book from `filteredBooks` (respects active search/category filters) and opens it here
 
 ---

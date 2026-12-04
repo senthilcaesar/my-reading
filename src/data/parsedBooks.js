@@ -168,6 +168,8 @@ if (parsed.length > 0) {
       readingNote: lookupRec?.readingNote || null,
       // Optional bullet points shown under the reading note.
       readingNotePoints: lookupRec?.readingNotePoints || [],
+      // Optional papers the book cites as recommended reading: [{ title, url }].
+      citedPapers: lookupRec?.citedPapers || [],
       coverUrl: lookup(bookCovers) || null,
       tags: lookup(bookTags) || meta?.tags || [],
       // Search-only topic terms (not displayed).

@@ -131,6 +131,7 @@ export const categoryOverrides = {
   'The New Confessions of an Economic Hit Man': 'Politics',
   'The Portfolio Life': 'Personal Development',
   'The Price of Inequality': 'Economics',
+  'The Proof in the Code': 'Artificial Intelligence',
   'The Rape Of Nanking': 'History',
   'The Secret Life of Groceries: The Dark Miracle of the American Supermarket': 'Social Science',
   'What the Internet Is Doing to Our Brains': 'Technology',

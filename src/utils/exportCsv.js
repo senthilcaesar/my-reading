@@ -1,6 +1,6 @@
 // Download a list of books as a CSV file (used by the main page and Ask the Library).
 
-const COLUMNS = [
+export const CSV_COLUMNS = [
   ['Title', (book) => book.title],
   ['Author', (book) => book.author],
   ['Category', (book) => book.category],
@@ -15,8 +15,8 @@ function csvCell(value) {
 }
 
 export function booksToCsv(books) {
-  const rows = [COLUMNS.map(([header]) => header)];
-  for (const book of books) rows.push(COLUMNS.map(([, get]) => get(book)));
+  const rows = [CSV_COLUMNS.map(([header]) => header)];
+  for (const book of books) rows.push(CSV_COLUMNS.map(([, get]) => get(book)));
   return rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
 }
 

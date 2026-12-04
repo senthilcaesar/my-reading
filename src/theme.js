@@ -45,6 +45,28 @@ const theme = extendTheme({
         default: '#ffffff',
         _dark: '#ffffff',
       },
+      // Single-hue bar colour for the "View as table" chart. Checked with the dataviz
+      // skill's validator against this app's own surfaces (#fcf8e8 / #050507); the
+      // accentPrimary steps fail it (amber too gray, cyan too light).
+      chartBar: {
+        default: '#b0701a',
+        _dark: '#1597a8',
+      },
+      // "Recommended by" card in the detail drawer: soft dusty blue, the
+      // complement of the drawer's orange accents.
+      recBg: {
+        default: 'rgba(70,110,170,0.10)',
+        _dark: 'rgba(120,160,225,0.12)',
+      },
+      recBorder: {
+        default: 'rgba(70,110,170,0.28)',
+        _dark: 'rgba(120,160,225,0.3)',
+      },
+      // Header row of the "View as table" dataframe (opaque: it's sticky).
+      tableHeadBg: {
+        default: '#ede3c6',
+        _dark: '#16161f',
+      },
       noteBg: {
         default: '#fdf6d8',
         _dark: 'rgba(240,210,100,0.14)',

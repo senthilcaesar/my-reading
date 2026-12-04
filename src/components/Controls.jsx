@@ -10,6 +10,7 @@ import {
   HStack,
   Menu,
   MenuButton,
+  MenuDivider,
   MenuItem,
   MenuList,
   Portal,
@@ -23,6 +24,7 @@ import {
   LibraryBig,
   Search,
   Shuffle,
+  Table2,
   UsersRound,
   X,
 } from 'lucide-react';
@@ -187,6 +189,7 @@ function Controls({
   isFiltered,
   onExportView,
   onExportAll,
+  onViewTable,
 }) {
   const [isShuffling, setIsShuffling] = useState(false);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
@@ -549,6 +552,25 @@ function Controls({
               <Text px={3} pt={2} pb={1} fontSize='xs' color='textSecondary'>
                 CSV: title, author, category, recommender, link, description
               </Text>
+              <MenuDivider borderColor='borderPrimary' />
+              <MenuItem
+                borderRadius='lg'
+                bg='transparent'
+                _focus={{ bg: 'surfaceHover' }}
+                _hover={{ bg: 'surfaceHover' }}
+                isDisabled={isFiltered && resultCount === 0}
+                onClick={onViewTable}
+                icon={<Table2 size={18} />}
+              >
+                <Box>
+                  <Text fontWeight='semibold' color='textPrimary'>
+                    View as table ({isFiltered ? resultCount : totalCount})
+                  </Text>
+                  <Text fontSize='xs' color='textSecondary'>
+                    {isFiltered ? 'The shown books' : 'The whole collection'}, as a dataframe
+                  </Text>
+                </Box>
+              </MenuItem>
             </MenuList>
           </Portal>
         </Menu>

@@ -220,7 +220,10 @@ export const bookRecommendations = {
   'Multiple Intelligences': {
     recommender: 'Senthil Palanivelu',
     note: 'Recommended by Senthil Palanivelu',
-  },  'The Infinity Machine': {
+  },
+  'The Infinity Machine': {
+    recommender: 'Senthil Palanivelu',
+    note: 'Recommended by Senthil Palanivelu',
     readingNote:
       'I highly recommend Chapter 12: “The Agent and the Transformer”. It’s a must-read, and my favourite chapter in the book. It tells the story of:',
     readingNotePoints: [
@@ -230,6 +233,29 @@ export const bookRecommendations = {
       'Recurrent Neural Networks (RNNs)',
       'The Transformer model',
       'The Attention mechanism',
+    ],
+    // Papers the book cites as recommended reading (shown as links in the drawer).
+    citedPapers: [
+      {
+        title: 'Training language models to follow instructions with human feedback',
+        url: 'https://arxiv.org/abs/2203.02155',
+      },
+      {
+        title: 'Learning to Generate Reviews and Discovering Sentiment',
+        url: 'https://arxiv.org/abs/1704.01444',
+      },
+      {
+        title: 'Deep reinforcement learning from human preferences',
+        url: 'https://arxiv.org/abs/1706.03741',
+      },
+      {
+        title: 'Welcome to the Era of Experience',
+        url: 'https://storage.googleapis.com/deepmind-media/Era-of-Experience%20/The%20Era%20of%20Experience%20Paper.pdf',
+      },
+      {
+        title: 'Attention Is All You Need',
+        url: 'https://arxiv.org/pdf/1706.03762',
+      },
     ],
   },
   "Ordinary Men": {
