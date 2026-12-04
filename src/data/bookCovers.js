@@ -1207,4 +1207,7 @@ export const bookCovers = {
   "Coding Kids": "https://images-na.ssl-images-amazon.com/images/P/0393881946.01.LZZZZZZZ.jpg",
   "The Predictive Enterprise": "https://images-na.ssl-images-amazon.com/images/P/1394370512.01.LZZZZZZZ.jpg",
   "The Essential Drucker": "https://images-na.ssl-images-amazon.com/images/P/0061345016.01.LZZZZZZZ.jpg",
+  "The Rush": "https://images-na.ssl-images-amazon.com/images/P/0525562230.01.LZZZZZZZ.jpg",
+  "From Cold War to Hot Peace": "https://images-na.ssl-images-amazon.com/images/P/0544716248.01.LZZZZZZZ.jpg",
+  "The Hundred-Year Marathon": "https://images-na.ssl-images-amazon.com/images/P/1250081343.01.LZZZZZZZ.jpg",
 };

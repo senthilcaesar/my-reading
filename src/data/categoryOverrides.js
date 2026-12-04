@@ -190,6 +190,9 @@ export const categoryOverrides = {
   'Coding Kids': 'Education',
   'The Predictive Enterprise': 'Business',
   'The Essential Drucker': 'Business',
+  'The Rush': 'History',
+  'From Cold War to Hot Peace': 'Politics',
+  'The Hundred-Year Marathon': 'Politics',
 };
 
 export const summaryOverrides = {

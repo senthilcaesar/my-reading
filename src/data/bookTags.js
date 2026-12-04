@@ -271,4 +271,7 @@ export const bookTags = {
   "Coding Kids": ["Big Tech", "Education", "Computer Science", "AI"],
   "The Predictive Enterprise": ["Supply Chain", "AI", "Manufacturing", "Procurement"],
   "The Essential Drucker": ["Management", "Leadership", "Organizations", "Classics"],
+  "The Rush": ["Gold Rush", "Civil War", "California", "American History"],
+  "From Cold War to Hot Peace": ["Russia", "Putin", "Diplomacy", "US Foreign Policy"],
+  "The Hundred-Year Marathon": ["China", "Geopolitics", "National Security", "Strategy"],
 };
