@@ -669,6 +669,7 @@ export const bookOneLiners = {
   "Shared Prosperity in a Fractured World": "A vision for reimagining globalization to promote environmental sustainability, strengthen democracy, and reduce poverty worldwide.",
   "She Said: Breaking the Sexual Harassment Story That Helped Ignite a Movement": "How two journalists uncovered Harvey Weinstein's history of sexual harassment, exposing a culture of secrecy and sparking a global reckoning.",
   "Show Me A Hero: A Tale of Murder, Suicide, Race, and Redemption": "An examination of the consequences of tearing down public housing projects in the United States and what replaces them.",
+  "Show Up to Win": "A practical guide to navigating the executive job search and positioning yourself to secure and succeed in top leadership roles.",
   "Showa 1926-1939: A History of Japan": "A graphic novel chronicling the early years of Emperor Hirohito’s reign and the shaping of modern Japan.",
   "Silent Tears": "A personal account of life in a Chinese orphanage, exploring the challenges faced by orphans and issues of hope and human rights.",
   "Skimmed: Breastfeeding, Race, and Injustice": "An examination of how racial disparities, economic inequality, and historical injustices shape breastfeeding practices and public health in America.",

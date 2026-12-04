@@ -193,6 +193,7 @@ export const categoryOverrides = {
   'The Rush': 'History',
   'From Cold War to Hot Peace': 'Politics',
   'The Hundred-Year Marathon': 'Politics',
+  'Show Up to Win': 'Business',
 };
 
 export const summaryOverrides = {

@@ -274,4 +274,5 @@ export const bookTags = {
   "The Rush": ["Gold Rush", "Civil War", "California", "American History"],
   "From Cold War to Hot Peace": ["Russia", "Putin", "Diplomacy", "US Foreign Policy"],
   "The Hundred-Year Marathon": ["China", "Geopolitics", "National Security", "Strategy"],
+  "Show Up to Win": ["Careers", "Leadership", "Job Search", "Executives"],
 };

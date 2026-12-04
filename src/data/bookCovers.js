@@ -1210,4 +1210,5 @@ export const bookCovers = {
   "The Rush": "https://images-na.ssl-images-amazon.com/images/P/0525562230.01.LZZZZZZZ.jpg",
   "From Cold War to Hot Peace": "https://images-na.ssl-images-amazon.com/images/P/0544716248.01.LZZZZZZZ.jpg",
   "The Hundred-Year Marathon": "https://images-na.ssl-images-amazon.com/images/P/1250081343.01.LZZZZZZZ.jpg",
+  "Show Up to Win": "https://images-na.ssl-images-amazon.com/images/P/B0FHPMPR5F.01.LZZZZZZZ.jpg",
 };
