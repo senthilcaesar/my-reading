@@ -128,7 +128,7 @@ export const bookOneLiners = {
   "Breaking Through: My Life in Science": "A scientist's memoir chronicling perseverance through setbacks and her contributions to groundbreaking research in biochemistry.",
   "Breakneck: China's Quest to Engineer the Future": "An on-the-ground investigation of China's rapid technological and economic rise, its societal costs, and the implications for the United States.",
   "Bring Yourself": "A guide to authentic negotiation, emphasizing self-awareness and personal values as keys to effective and confident communication.",
-  "Buffett: The Making of an American Capitalist": "A biography detailing Warren Buffett's life, investment philosophy, and his rise to become a legendary investor and philanthropist.",
+  "Buffett: The Making of an American Capitalist": "The story of Warren Buffett's rise as an investor, exploring how his long-term value strategy reflects his personal character.",
   "Build the Life You Want: The Art and Science of Getting Happier": "How to achieve greater happiness by applying scientific insights and practical strategies, regardless of external circumstances.",
   "Build: An Unorthodox Guide to Making Things Worth Making": "Personal stories and practical advice illustrate how to build a meaningful career and create impactful products in any field.",
   "Built to Last": "A blueprint for building visionary companies that endure, based on habits and frameworks drawn from successful long-lasting organizations.",

@@ -194,6 +194,8 @@ export const categoryOverrides = {
 
 export const summaryOverrides = {
   // Curated replacements for low-confidence generated summaries.
+  "Buffett: The Making of an American Capitalist":
+    "Journalist Roger Lowenstein draws on three years of unprecedented access to Buffett’s family, friends, and colleagues to provide the first definitive, inside account of the life and career of this American original. Buffett explains Buffett’s investment strategy—a long-term philosophy grounded in buying stock in companies that are undervalued on the market and hanging on until their worth invariably surfaces—and shows how it is a reflection of his inner self.",
   "Spare":
     "Spare by Prince Harry is a memoir of his life inside the British royal family, from the death of his mother, Princess Diana, through his army service in Afghanistan to his marriage to Meghan Markle and their decision to step back from royal duties. It is a frank account of grief, family rivalry and life as the \"spare\" to the heir.",
   "The Book of Charlie":
