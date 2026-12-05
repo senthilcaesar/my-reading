@@ -275,4 +275,6 @@ export const bookTags = {
   "From Cold War to Hot Peace": ["Russia", "Putin", "Diplomacy", "US Foreign Policy"],
   "The Hundred-Year Marathon": ["China", "Geopolitics", "National Security", "Strategy"],
   "Show Up to Win": ["Careers", "Leadership", "Job Search", "Executives"],
+  "Turing's Vision": ["Computer Science", "Alan Turing", "Computability", "Mathematics"],
+  "Physics and Philosophy": ["Quantum Physics", "Philosophy of Science", "Uncertainty Principle", "History of Science"],
 };

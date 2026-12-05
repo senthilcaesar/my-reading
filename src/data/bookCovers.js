@@ -1211,4 +1211,6 @@ export const bookCovers = {
   "From Cold War to Hot Peace": "https://images-na.ssl-images-amazon.com/images/P/0544716248.01.LZZZZZZZ.jpg",
   "The Hundred-Year Marathon": "https://images-na.ssl-images-amazon.com/images/P/1250081343.01.LZZZZZZZ.jpg",
   "Show Up to Win": "https://images-na.ssl-images-amazon.com/images/P/B0FHPMPR5F.01.LZZZZZZZ.jpg",
+  "Turing's Vision": "https://images-na.ssl-images-amazon.com/images/P/0262533510.01.LZZZZZZZ.jpg",
+  "Physics and Philosophy": "https://images-na.ssl-images-amazon.com/images/P/0061209198.01.LZZZZZZZ.jpg",
 };

@@ -195,6 +195,8 @@ export const categoryOverrides = {
   'From Cold War to Hot Peace': 'Politics',
   'The Hundred-Year Marathon': 'Politics',
   'Show Up to Win': 'Business',
+  "Turing's Vision": 'Science',
+  'Physics and Philosophy': 'Science',
 };
 
 export const summaryOverrides = {

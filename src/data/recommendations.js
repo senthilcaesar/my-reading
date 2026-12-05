@@ -1,6 +1,7 @@
 /**
  * Mapping of book titles to recommender details.
  * Add your recommendations here manually.
+ * `recommender` is a name, or an array of names when several people picked the book.
  */
 export const bookRecommendations = {
   'Buffett: The Making of an American Capitalist': {
@@ -323,11 +324,27 @@ export const bookRecommendations = {
     note: 'Recommended by Michael Nielsen',
   },
   "The Man from the Future": {
-    recommender: 'Michael Nielsen',
-    note: 'Recommended by Michael Nielsen',
+    recommender: ['Michael Nielsen', 'Demis Hassabis'],
+    note: 'Recommended by Michael Nielsen and Demis Hassabis',
   },
   "The Wisdom of Crowds": {
     recommender: 'Michael Nielsen',
     note: 'Recommended by Michael Nielsen',
+  },
+  "Surely You're Joking, Mr. Feynman!": {
+    recommender: 'Demis Hassabis',
+    note: 'Recommended by Demis Hassabis',
+  },
+  "A Mind at Play": {
+    recommender: 'Demis Hassabis',
+    note: 'Recommended by Demis Hassabis',
+  },
+  "Turing's Vision": {
+    recommender: 'Demis Hassabis',
+    note: 'Recommended by Demis Hassabis',
+  },
+  "Physics and Philosophy": {
+    recommender: 'Demis Hassabis',
+    note: 'Recommended by Demis Hassabis',
   },
 };

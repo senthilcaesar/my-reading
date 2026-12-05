@@ -101,7 +101,7 @@ function App() {
       result = result.filter((book) => book.category === selectedCategory);
     }
     if (selectedRecommender) {
-      result = result.filter((book) => book.recommender === selectedRecommender);
+      result = result.filter((book) => book.recommenderList.includes(selectedRecommender));
     }
 
     let anywhere = 0;

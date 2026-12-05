@@ -144,10 +144,15 @@ if (parsed.length > 0) {
         lookupRec = bookRecommendations[matchKey];
       }
     }
-    const recommender = csvRecommender || lookupRec?.recommender || null;
+    // A book can have several recommenders: `recommenderList` drives the People's Picks
+    // filter; `recommender` joins them for display, search, export and embeddings.
+    const recommenderList = csvRecommender
+      ? [csvRecommender]
+      : [].concat(lookupRec?.recommender || []).filter(Boolean);
+    const recommender = recommenderList.length ? recommenderList.join(' and ') : null;
     const recommendationNote = lookupRec?.note || (recommender ? `Recommended by ${recommender}` : null);
 
-    if (recommender) recommenders.add(recommender);
+    recommenderList.forEach((name) => recommenders.add(name));
     
     books.push({
       id: i,
@@ -163,6 +168,7 @@ if (parsed.length > 0) {
       // is only shown in the detail drawer.
       oneLiner: lookup(bookOneLiners) || null,
       recommender: recommender,
+      recommenderList: recommenderList,
       recommendationNote: recommendationNote,
       // Shown under the cover in the detail drawer (e.g. who suggested the book).
       readingNote: lookupRec?.readingNote || null,
