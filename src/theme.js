@@ -67,6 +67,24 @@ const theme = extendTheme({
         default: '#ede3c6',
         _dark: '#16161f',
       },
+      // Body of the "View as table" dataframe: white rows striped with light gray
+      // (opaque, so the sticky row-index column can take the row's colour).
+      tableBg: {
+        default: '#ffffff',
+        _dark: '#050507',
+      },
+      tableRowAlt: {
+        default: '#f4f4f5',
+        _dark: '#0c0c10',
+      },
+      tableRowHover: {
+        default: '#e8e8ea',
+        _dark: '#16161c',
+      },
+      tableBorder: {
+        default: '#e2e2e5',
+        _dark: 'rgba(255,255,255,0.1)',
+      },
       noteBg: {
         default: '#fdf6d8',
         _dark: 'rgba(240,210,100,0.14)',

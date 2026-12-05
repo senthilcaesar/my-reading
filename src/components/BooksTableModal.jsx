@@ -25,7 +25,9 @@ import { CSV_COLUMNS, downloadBooksCsv, slugify } from '../utils/exportCsv';
 const PAGE_SIZE = 200;
 const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 
-// Column widths, so long descriptions wrap instead of stretching the table.
+// Fixed column widths, so long text wraps instead of stretching the table. The
+// Description column stays narrow too: it shows 3 lines, and the full text is in
+// the book's detail drawer (click the title).
 const COLUMN_WIDTH = {
   Title: '220px',
   Author: '160px',
@@ -85,7 +87,7 @@ function ColumnSearch({ label, value, onChange }) {
 
 /**
  * The export CSV shown as a dataframe-style table: a row index, the same columns
- * as the CSV, click a header to sort, a Category filter, Title and Author searches, and a "rows × columns"
+ * as the CSV, click a header to sort, Category and Recommended-by filters, Title and Author searches, and a "rows × columns"
  * shape line. Shown full screen.
  */
 export default function BooksTableModal({ isOpen, onClose, books, title, fileName, onBookSelect }) {
@@ -94,6 +96,7 @@ export default function BooksTableModal({ isOpen, onClose, books, title, fileNam
   const [authorQuery, setAuthorQuery] = useState('');
   const [titleQuery, setTitleQuery] = useState('');
   const [category, setCategory] = useState('');
+  const [recommender, setRecommender] = useState('');
 
   // Categories present in this table, with how many books each has.
   const categoryOptions = useMemo(() => {
@@ -104,11 +107,22 @@ export default function BooksTableModal({ isOpen, onClose, books, title, fileNam
     return [...counts].sort(([a], [b]) => compare(a, b));
   }, [books]);
 
+  // Recommenders present in this table. A book with several recommenders counts
+  // under each name, as in the People's Picks filter.
+  const recommenderOptions = useMemo(() => {
+    const counts = new Map();
+    for (const book of books) {
+      for (const name of book.recommenderList || []) counts.set(name, (counts.get(name) || 0) + 1);
+    }
+    return [...counts].sort(([a], [b]) => compare(a, b));
+  }, [books]);
+
   // Keep each book's original position as its index, like a dataframe.
   const rows = useMemo(() => {
     let indexed = books.map((book, index) => ({ book, index }));
-    // Category, title and author filters combine: a row must match all of them.
+    // Category, recommender, title and author filters combine: a row must match all of them.
     if (category) indexed = indexed.filter(({ book }) => book.category === category);
+    if (recommender) indexed = indexed.filter(({ book }) => book.recommenderList?.includes(recommender));
     const t = fold(titleQuery.trim());
     const a = fold(authorQuery.trim());
     if (t) indexed = indexed.filter(({ book }) => fold(book.title).includes(t));
@@ -116,10 +130,14 @@ export default function BooksTableModal({ isOpen, onClose, books, title, fileNam
     if (!sort) return indexed;
     const get = CSV_COLUMNS.find(([header]) => header === sort.col)[1];
     return [...indexed].sort((x, y) => compare(get(x.book), get(y.book)) * sort.dir);
-  }, [books, sort, category, titleQuery, authorQuery]);
+  }, [books, sort, category, recommender, titleQuery, authorQuery]);
 
   const handleCategoryChange = (value) => {
     setCategory(value);
+    setLimit(PAGE_SIZE);
+  };
+  const handleRecommenderChange = (value) => {
+    setRecommender(value);
     setLimit(PAGE_SIZE);
   };
   const handleTitleChange = (value) => {
@@ -136,7 +154,8 @@ export default function BooksTableModal({ isOpen, onClose, books, title, fileNam
     const t = slugify(titleQuery.trim());
     const a = slugify(authorQuery.trim());
     const c = slugify(category);
-    const name = [fileName, c && `category-${c}`, t && `title-${t}`, a && `author-${a}`]
+    const r = slugify(recommender);
+    const name = [fileName, c && `category-${c}`, r && `recommended-by-${r}`, t && `title-${t}`, a && `author-${a}`]
       .filter(Boolean)
       .join('-');
     downloadBooksCsv(rows.map((r) => r.book), name);
@@ -164,6 +183,7 @@ export default function BooksTableModal({ isOpen, onClose, books, title, fileNam
     setAuthorQuery('');
     setTitleQuery('');
     setCategory('');
+    setRecommender('');
     onClose();
   };
 
@@ -191,8 +211,8 @@ export default function BooksTableModal({ isOpen, onClose, books, title, fileNam
     color: 'textSecondary',
     textAlign: 'right',
     px: 3,
-    // Shrink to the widest number; the spare width goes to Description instead.
-    w: '1%',
+    // Shrink to the widest number.
+    w: '1px',
     whiteSpace: 'nowrap',
     borderRightWidth: '1px',
     borderColor: 'borderPrimary',
@@ -237,6 +257,27 @@ export default function BooksTableModal({ isOpen, onClose, books, title, fileNam
                   </option>
                 ))}
               </Select>
+              <Select
+                size="sm"
+                w={{ base: 'full', sm: '200px' }}
+                value={recommender}
+                onChange={(e) => handleRecommenderChange(e.target.value)}
+                aria-label="Filter by recommender"
+                borderRadius="lg"
+                bg="surfaceHover"
+                borderColor={recommender ? 'accentPrimary' : 'borderPrimary'}
+                color={recommender ? 'textPrimary' : 'textSecondary'}
+                fontWeight="normal"
+                isDisabled={recommenderOptions.length === 0}
+                _focusVisible={{ borderColor: 'accentPrimary', boxShadow: '0 0 0 1px var(--chakra-colors-accentPrimary)' }}
+              >
+                <option value="">All recommenders</option>
+                {recommenderOptions.map(([name, count]) => (
+                  <option key={name} value={name}>
+                    {name} ({count})
+                  </option>
+                ))}
+              </Select>
               <ColumnSearch label="Search title" value={titleQuery} onChange={handleTitleChange} />
               <ColumnSearch label="Search author" value={authorQuery} onChange={handleAuthorChange} />
             </Flex>
@@ -244,11 +285,10 @@ export default function BooksTableModal({ isOpen, onClose, books, title, fileNam
         </ModalHeader>
         <ModalCloseButton color="textSecondary" />
 
-        <ModalBody px={0} py={0} data-lenis-prevent overscrollBehavior="contain">
+        <ModalBody px={0} py={0} bg="tableBg" data-lenis-prevent overscrollBehavior="contain">
           <Box
             as="table"
             w="max-content"
-            minW="full"
             fontSize="sm"
             sx={{ borderCollapse: 'separate', borderSpacing: 0 }}
           >
@@ -260,8 +300,9 @@ export default function BooksTableModal({ isOpen, onClose, books, title, fileNam
                     as="th"
                     key={header}
                     {...headCell}
-                    w={header === 'Description' ? 'auto' : COLUMN_WIDTH[header]}
+                    w={COLUMN_WIDTH[header]}
                     minW={COLUMN_WIDTH[header]}
+                    maxW={COLUMN_WIDTH[header]}
                     aria-sort={sort?.col === header ? (sort.dir === 1 ? 'ascending' : 'descending') : 'none'}
                   >
                     <Box
@@ -287,10 +328,11 @@ export default function BooksTableModal({ isOpen, onClose, books, title, fileNam
                 <Box
                   as="tr"
                   key={`${book.title}-${index}`}
-                  bg={i % 2 ? 'surface' : 'transparent'}
-                  _hover={{ bg: 'surfaceHover' }}
+                  bg={i % 2 ? 'tableRowAlt' : 'tableBg'}
+                  _hover={{ bg: 'tableRowHover' }}
                 >
-                  <Box as="td" {...indexCell} py={2} verticalAlign="top">
+                  {/* "inherit" keeps the sticky index cell the same colour as its row. */}
+                  <Box as="td" {...indexCell} bg="inherit" borderColor="tableBorder" py={2} verticalAlign="top">
                     {index}
                   </Box>
                   {CSV_COLUMNS.map(([header, get]) => {
@@ -305,7 +347,7 @@ export default function BooksTableModal({ isOpen, onClose, books, title, fileNam
                         color={header === 'Title' ? 'textPrimary' : 'textSecondary'}
                         fontWeight={header === 'Title' ? 'medium' : 'normal'}
                         borderBottomWidth="1px"
-                        borderColor="borderPrimary"
+                        borderColor="tableBorder"
                       >
                         {header === 'Title' && onBookSelect ? (
                           // Opens the book's detail drawer on top of the table.
@@ -343,6 +385,7 @@ export default function BooksTableModal({ isOpen, onClose, books, title, fileNam
             <Text textAlign="center" py={10} color="textSecondary">
               No books match {[
                 category && `category “${category}”`,
+                recommender && `recommended by ${recommender}`,
                 titleQuery.trim() && `title “${titleQuery.trim()}”`,
                 authorQuery.trim() && `author “${authorQuery.trim()}”`,
               ]
