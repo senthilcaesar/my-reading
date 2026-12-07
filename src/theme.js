@@ -143,6 +143,24 @@ const theme = extendTheme({
         default: '#1f4fd1',
         _dark: '#8caaee',
       },
+      // Faint lavender box around the drawer's "Papers cited in the book" list.
+      papersBg: {
+        default: '#f8f5fc',
+        _dark: 'rgba(195,161,255,0.06)',
+      },
+      papersBorder: {
+        default: '#e6ddf3',
+        _dark: 'rgba(195,161,255,0.2)',
+      },
+      // Faint sage box around the drawer's "Read next" list.
+      nextReadsBg: {
+        default: '#f3f7ef',
+        _dark: 'rgba(166,209,137,0.06)',
+      },
+      nextReadsBorder: {
+        default: '#dbe5d0',
+        _dark: 'rgba(166,209,137,0.2)',
+      },
       accentGreen: {
         default: '#1c4c36',
         _dark: '#266144',

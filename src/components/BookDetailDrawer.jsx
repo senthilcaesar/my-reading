@@ -82,6 +82,8 @@ export default function BookDetailDrawer({ book, isOpen, onClose }) {
         bg="bg"
         borderLeftWidth="1px"
         borderColor="borderPrimary"
+        // A little wider than Chakra's "lg" drawer (42rem); still full width on phones.
+        maxW={{ base: "100vw", md: "48rem" }}
         h="100dvh"
         maxH="100dvh"
         overflowY="auto"
@@ -274,7 +276,15 @@ export default function BookDetailDrawer({ book, isOpen, onClose }) {
           )}
 
           {book.citedPapers?.length > 0 && (
-            <Box mt={6} fontFamily="'Inter', sans-serif">
+            <Box
+              mt={6}
+              p={4}
+              bg="papersBg"
+              borderWidth="1px"
+              borderColor="papersBorder"
+              borderRadius="xl"
+              fontFamily="'Inter', sans-serif"
+            >
               <Text
                 fontSize="xs"
                 fontWeight="semibold"
@@ -327,7 +337,15 @@ export default function BookDetailDrawer({ book, isOpen, onClose }) {
           )}
 
           {nextReads.length > 0 && (
-            <Box mt={6} fontFamily="'Inter', sans-serif">
+            <Box
+              mt={6}
+              p={4}
+              bg="nextReadsBg"
+              borderWidth="1px"
+              borderColor="nextReadsBorder"
+              borderRadius="xl"
+              fontFamily="'Inter', sans-serif"
+            >
               <Text
                 fontSize="xs"
                 fontWeight="semibold"

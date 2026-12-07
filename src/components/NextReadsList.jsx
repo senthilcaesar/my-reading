@@ -1,8 +1,10 @@
 import { Box, Text } from "@chakra-ui/react";
 import { motion, useReducedMotion } from "framer-motion";
+import { BookOpen } from "lucide-react";
 
-// "Read next" in BookDetailDrawer: each book is a slim rounded box with its
-// title and author. Hovering eases the box right and tints it with the accent.
+// "Read next" in BookDetailDrawer: a plain list (no box per book), matching
+// "Papers cited in the book": a book icon, the title, then the author.
+// Hovering eases the row right and tints the title with the accent.
 // The list reveals once, book by book, when it scrolls into view.
 
 const MotionList = motion(Box);
@@ -48,34 +50,24 @@ export default function NextReadsList({ books, onSelect }) {
             whileFocus={reduceMotion ? undefined : "hover"}
             whileTap={reduceMotion ? undefined : { scale: 0.985 }}
             display="flex"
-            alignItems="stretch"
+            alignItems="flex-start"
+            gap={2.5}
             w="full"
             textAlign="left"
-            bg="surface"
-            borderWidth="1px"
-            borderColor="borderPrimary"
-            borderRadius="lg"
-            overflow="hidden"
-            transitionProperty="background-color, border-color, box-shadow"
-            transitionDuration="0.2s"
-            _hover={{ bg: "surfaceHover", borderColor: "accentPrimary", boxShadow: "sm" }}
+            borderRadius="sm"
             _focusVisible={{ outline: "2px solid", outlineColor: "accentPrimary", outlineOffset: "2px" }}
             data-group
           >
-            <Text
-              px={3.5}
-              py={2.5}
-              minW={0}
-              fontSize="sm"
-              lineHeight="short"
-              noOfLines={1}
-            >
+            <Box color="accentPrimary" flexShrink={0} mt={0.5}>
+              <BookOpen size={16} />
+            </Box>
+            <Text minW={0} fontSize="sm" lineHeight="short">
               <Box
                 as="span"
                 fontWeight="medium"
                 color="textPrimary"
                 transition="color 0.2s"
-                _groupHover={{ color: "accentPrimary" }}
+                _groupHover={{ color: "accentPrimary", textDecoration: "underline" }}
               >
                 {book.title}
               </Box>
