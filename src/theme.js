@@ -129,6 +129,11 @@ const theme = extendTheme({
         default: '#788c5d',
         _dark: '#a6d189',
       },
+      // Cyan for small tags, e.g. the "(RL)" label on cited papers.
+      paperLabel: {
+        default: '#0e7490',
+        _dark: '#99d1db',
+      },
       accentGreen: {
         default: '#1c4c36',
         _dark: '#266144',

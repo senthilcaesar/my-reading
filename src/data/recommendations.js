@@ -236,10 +236,12 @@ export const bookRecommendations = {
       'The Attention mechanism',
     ],
     // Papers the book cites as recommended reading (shown as links in the drawer).
+    // An optional `label` shows in brackets after the title, e.g. "(RL)".
     citedPapers: [
       {
         title: 'Training language models to follow instructions with human feedback',
         url: 'https://arxiv.org/abs/2203.02155',
+        label: 'RL',
       },
       {
         title: 'Learning to Generate Reviews and Discovering Sentiment',
@@ -248,6 +250,7 @@ export const bookRecommendations = {
       {
         title: 'Deep reinforcement learning from human preferences',
         url: 'https://arxiv.org/abs/1706.03741',
+        label: 'RL',
       },
       {
         title: 'Welcome to the Era of Experience',

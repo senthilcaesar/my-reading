@@ -270,6 +270,11 @@ export default function BookDetailDrawer({ book, isOpen, onClose }) {
                       _hover={{ color: "accentPrimary", textDecoration: "underline" }}
                     >
                       {paper.title}
+                      {paper.label && (
+                        <Box as="span" ml={1.5} fontWeight="semibold" color="paperLabel">
+                          ({paper.label})
+                        </Box>
+                      )}
                       <Box as="span" display="inline-block" ml={1.5} verticalAlign="middle" color="textSecondary">
                         <ExternalLink size={12} />
                       </Box>
