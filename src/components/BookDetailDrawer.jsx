@@ -17,9 +17,14 @@ import {
   Wrap,
   WrapItem,
 } from "@chakra-ui/react";
+import { useEffect, useState } from "react";
 import { ExternalLink, FileText, NotebookPen, ThumbsUp } from "lucide-react";
 import { motion } from "framer-motion";
 import { getCategoryStyles } from "../utils/categoryStyles";
+import { books } from "../data/parsedBooks";
+import NextReadsList from "./NextReadsList";
+
+const booksByTitle = new Map(books.map((b) => [b.title, b]));
 
 const MotionBox = motion(Box);
 
@@ -35,14 +40,39 @@ function linkLabel(link) {
 }
 
 export default function BookDetailDrawer({ book, isOpen, onClose }) {
+  // A book picked from "Read next" opens in a second drawer stacked on this one.
+  // Remember which book it was picked from, so it never outlives that book.
+  const [picked, setPicked] = useState(null);
+  const nextBook = isOpen && picked && picked.fromId === book?.id ? picked.book : null;
+  const setNextBook = (next) => setPicked(next ? { fromId: book.id, book: next } : null);
+  const handleClose = () => {
+    setPicked(null);
+    onClose();
+  };
+
+  // Chakra's scroll lock only lets the first open drawer scroll, so a drawer
+  // stacked on top couldn't. Lock the page ourselves instead (see CLAUDE.md).
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = "hidden";
+    return () => {
+      root.style.overflow = previous;
+    };
+  }, [isOpen]);
+
   if (!book) return null;
+
+  const nextReads = book.nextReads.map((title) => booksByTitle.get(title)).filter(Boolean);
 
   const categoryStyles = getCategoryStyles(book.category);
   const tags = book.tags;
   const noteText = book.recommendationNote || (book.recommender ? `Recommended by ${book.recommender}` : null);
 
   return (
-    <Drawer isOpen={isOpen} onClose={onClose} placement="right" size="lg">
+    <>
+    <Drawer isOpen={isOpen} onClose={handleClose} placement="right" size="lg" blockScrollOnMount={false}>
       <DrawerOverlay backdropFilter="blur(6px)" />
       {/* The whole drawer scrolls as one panel. When only the body scrolled,
           a tall header (long title) left little room, and the wheel did nothing
@@ -296,9 +326,27 @@ export default function BookDetailDrawer({ book, isOpen, onClose }) {
             </Box>
           )}
 
+          {nextReads.length > 0 && (
+            <Box mt={6} fontFamily="'Inter', sans-serif">
+              <Text
+                fontSize="xs"
+                fontWeight="semibold"
+                textTransform="uppercase"
+                letterSpacing="wider"
+                color="textSecondary"
+                mb={2.5}
+              >
+                Read next: books on similar topics
+              </Text>
+              <NextReadsList books={nextReads} onSelect={setNextBook} />
+            </Box>
+          )}
+
         </DrawerBody>
 
       </DrawerContent>
     </Drawer>
+    <BookDetailDrawer book={nextBook} isOpen={!!nextBook} onClose={() => setNextBook(null)} />
+    </>
   );
 }

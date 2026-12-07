@@ -1213,4 +1213,8 @@ export const bookCovers = {
   "Show Up to Win": "https://images-na.ssl-images-amazon.com/images/P/B0FHPMPR5F.01.LZZZZZZZ.jpg",
   "Turing's Vision": "https://images-na.ssl-images-amazon.com/images/P/0262533510.01.LZZZZZZZ.jpg",
   "Physics and Philosophy": "https://images-na.ssl-images-amazon.com/images/P/0061209198.01.LZZZZZZZ.jpg",
+  "The Alignment Problem": "https://images-na.ssl-images-amazon.com/images/P/0393868338.01.LZZZZZZZ.jpg",
+  "The AGI Chronicles": "https://images-na.ssl-images-amazon.com/images/P/0374618755.01.LZZZZZZZ.jpg",
+  "Empire of AI": "https://images-na.ssl-images-amazon.com/images/P/0593657527.01.LZZZZZZZ.jpg",
+  "The Eureka Machine": "https://images-na.ssl-images-amazon.com/images/P/154170570X.01.LZZZZZZZ.jpg",
 };

@@ -176,6 +176,8 @@ if (parsed.length > 0) {
       readingNotePoints: lookupRec?.readingNotePoints || [],
       // Optional papers the book cites as recommended reading: [{ title, url }].
       citedPapers: lookupRec?.citedPapers || [],
+      // Optional titles of other books in the collection to read next.
+      nextReads: lookupRec?.nextReads || [],
       coverUrl: lookup(bookCovers) || null,
       tags: lookup(bookTags) || meta?.tags || [],
       // Search-only topic terms (not displayed).

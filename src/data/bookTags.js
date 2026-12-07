@@ -277,4 +277,8 @@ export const bookTags = {
   "Show Up to Win": ["Careers", "Leadership", "Job Search", "Executives"],
   "Turing's Vision": ["Computer Science", "Alan Turing", "Computability", "Mathematics"],
   "Physics and Philosophy": ["Quantum Physics", "Philosophy of Science", "Uncertainty Principle", "History of Science"],
+  "The Alignment Problem": ["AI Safety", "Machine Learning", "Reinforcement Learning", "Ethics"],
+  "The AGI Chronicles": ["AGI", "OpenAI", "Anthropic", "DeepMind"],
+  "Empire of AI": ["OpenAI", "Sam Altman", "Tech Industry", "AI"],
+  "The Eureka Machine": ["AI", "Science", "Discovery", "Superintelligence"],
 };

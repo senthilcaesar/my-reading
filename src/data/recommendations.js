@@ -261,6 +261,16 @@ export const bookRecommendations = {
         url: 'https://arxiv.org/pdf/1706.03762',
       },
     ],
+    // Books in the collection to read next on similar topics (titles as in the CSV).
+    nextReads: [
+      'The Alignment Problem',
+      'Genius Makers',
+      'Empire of AI',
+      'The AGI Chronicles',
+      'A Brief History of Intelligence',
+      'The Master Algorithm',
+      'The Eureka Machine',
+    ],
   },
   "Ordinary Men": {
     recommender: 'Michael Nielsen',
