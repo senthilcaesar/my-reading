@@ -264,14 +264,25 @@ export default function BookDetailDrawer({ book, isOpen, onClose }) {
                     <Link
                       href={paper.url}
                       isExternal
-                      fontSize="sm"
-                      color="textPrimary"
-                      lineHeight="tall"
-                      _hover={{ color: "accentPrimary", textDecoration: "underline" }}
+                      fontFamily="'Fira Sans', sans-serif"
+                      fontSize="md"
+                      fontWeight="medium"
+                      lineHeight="short"
+                      textDecorationColor="paperTitleTo"
+                      _hover={{ textDecoration: "underline" }}
                     >
-                      {paper.title}
+                      {/* Crimson-to-purple gradient title, italic blue label (publication-list style). */}
+                      <Box
+                        as="span"
+                        bgGradient="linear(to-r, paperTitleFrom, paperTitleTo)"
+                        bgClip="text"
+                        color="transparent"
+                        sx={{ boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone" }}
+                      >
+                        {paper.title}
+                      </Box>
                       {paper.label && (
-                        <Box as="span" ml={1.5} fontWeight="semibold" color="paperLabel">
+                        <Box as="span" ml={1.5} fontStyle="italic" color="paperLabel">
                           ({paper.label})
                         </Box>
                       )}

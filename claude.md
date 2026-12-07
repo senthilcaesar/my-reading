@@ -229,7 +229,7 @@ csvString.js  →  parsedBooks.js  →  App.jsx (booksList state)
 - "Recommended by …" card uses the dusty-blue `recBg`/`recBorder` tokens (complements the orange accents)
 - A book can have several recommenders: in `recommendations.js` set `recommender` to an array. `parsedBooks.js` exposes `recommenderList` (used by the People's Picks filter, so the book shows under each name) and `recommender`, the names joined with "and" (used for display, search, CSV export and embeddings)
 - An optional `readingNote` (set in `recommendations.js`, e.g. who suggested the book) shows under the cover in a yellow callout (`noteBg`/`noteBorder`/`noteIcon` tokens) with a notebook icon; an optional `readingNotePoints` array is listed as bullets under it
-- An optional `citedPapers` array (`[{ title, url, label? }]`, also in `recommendations.js`; `label` shows in brackets after the title in cyan (`paperLabel` token), e.g. "(RL)") shows below that as a "Papers cited in the book" list of external links
+- An optional `citedPapers` array (`[{ title, url, label? }]`, also in `recommendations.js`; titles use Fira Sans with a crimson→purple gradient (`paperTitleFrom`/`paperTitleTo` tokens); `label` shows in brackets after the title in italic blue (`paperLabel` token), e.g. "(RL)") shows below that as a "Papers cited in the book" list of external links
 - The "Surprise Me" button in `Controls.jsx` picks a random book from `filteredBooks` (respects active search/category filters) and opens it here
 
 ---

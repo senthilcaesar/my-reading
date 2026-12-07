@@ -129,10 +129,19 @@ const theme = extendTheme({
         default: '#788c5d',
         _dark: '#a6d189',
       },
-      // Cyan for small tags, e.g. the "(RL)" label on cited papers.
+      // Cited papers in BookDetailDrawer: title runs crimson → purple,
+      // the "(RL)" label is italic blue (publication-list style).
+      paperTitleFrom: {
+        default: '#c8102e',
+        _dark: '#ff7a8a',
+      },
+      paperTitleTo: {
+        default: '#6f2dbd',
+        _dark: '#c3a1ff',
+      },
       paperLabel: {
-        default: '#0e7490',
-        _dark: '#99d1db',
+        default: '#1f4fd1',
+        _dark: '#8caaee',
       },
       accentGreen: {
         default: '#1c4c36',
