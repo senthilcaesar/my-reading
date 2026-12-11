@@ -13,10 +13,11 @@ import {
   InputLeftElement,
   InputRightElement,
 } from '@chakra-ui/react';
-import { Moon, Sun, Code, Search, X } from 'lucide-react';
+import { Moon, Sun, Code, Search, X, Info } from 'lucide-react';
 import { memo, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import TechStackModal from './TechStackModal';
+import AboutModal from './AboutModal';
 import OpenLibraryBadge from './OpenLibraryBadge';
 
 const MotionBox = motion(Box);
@@ -24,6 +25,7 @@ const MotionBox = motion(Box);
 function Header({ bookCount, showSearch, searchQuery, onSearchChange, onReset }) {
   const { colorMode, toggleColorMode } = useColorMode();
   const { isOpen, onOpen, onClose } = useDisclosure();
+  const about = useDisclosure();
   const [scrolled, setScrolled] = useState(false);
   // The compact search replaces the title once the page's own search box has
   // scrolled away (App hands the cursor back to that box when it returns).
@@ -160,7 +162,35 @@ function Header({ bookCount, showSearch, searchQuery, onSearchChange, onReset })
 
           {/* Right — Controls */}
           <Flex align="center" gap={{ base: 1.5, sm: 2 }} flexShrink={0}>
-            {/* Tech Stack — text label on md+, icon-only on sm, hidden on base */}
+            {/* About — text label on md+, icon-only on sm, hidden on base */}
+            <Button
+              onClick={about.onOpen}
+              aria-label="About"
+              leftIcon={<Icon as={Info} boxSize={{ base: 3.5, sm: 4 }} />}
+              variant="ghost"
+              size="sm"
+              borderRadius="full"
+              bg={pillBg}
+              borderWidth="1px"
+              borderColor="borderPrimary"
+              color="textSecondary"
+              fontSize="xs"
+              fontWeight="medium"
+              px={{ base: 2, sm: 3 }}
+              transition="all 0.3s"
+              _hover={{
+                shadow: 'lg',
+                transform: 'translateY(-1px)',
+                borderColor: 'accentPrimary',
+                color: 'accentPrimary',
+                bg: colorMode === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(176,141,87,0.08)',
+              }}
+              display={{ base: 'none', sm: 'flex' }}
+            >
+              <Text display={{ base: 'none', md: 'inline' }}>About</Text>
+            </Button>
+
+                        {/* Tech Stack — text label on md+, icon-only on sm, hidden on base */}
             <Button
               onClick={onOpen}
               leftIcon={<Icon as={Code} boxSize={{ base: 3.5, sm: 4 }} />}
@@ -231,6 +261,7 @@ function Header({ bookCount, showSearch, searchQuery, onSearchChange, onReset })
         />
       </Box>
 
+      <AboutModal isOpen={about.isOpen} onClose={about.onClose} />
       <TechStackModal isOpen={isOpen} onClose={onClose} />
     </>
   );

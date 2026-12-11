@@ -192,6 +192,7 @@ csvString.js  →  parsedBooks.js  →  App.jsx (booksList state)
 - Sticky with glassmorphism (`backdropFilter: blur(16px)`)
 - Shrinks padding on scroll (`scrolled` state via `window.scrollY`)
 - Animated amber underline expands on scroll
+- "About" button (left of Tech Stack) opens `AboutModal.jsx`, a short "Why I read" note in Lora
 - Theme toggle (Moon/Sun) + Tech Stack modal trigger
 
 ### `NowReadingTag.jsx`
