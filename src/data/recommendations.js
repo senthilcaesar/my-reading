@@ -360,4 +360,8 @@ export const bookRecommendations = {
     recommender: 'Demis Hassabis',
     note: 'Recommended by Demis Hassabis',
   },
+  "The Beginning of Infinity": {
+    recommender: 'Demis Hassabis',
+    note: 'Recommended by Demis Hassabis',
+  },
 };

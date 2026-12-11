@@ -1217,4 +1217,11 @@ export const bookCovers = {
   "The AGI Chronicles": "https://images-na.ssl-images-amazon.com/images/P/0374618755.01.LZZZZZZZ.jpg",
   "Empire of AI": "https://images-na.ssl-images-amazon.com/images/P/0593657527.01.LZZZZZZZ.jpg",
   "The Eureka Machine": "https://images-na.ssl-images-amazon.com/images/P/154170570X.01.LZZZZZZZ.jpg",
+  "The Beginning of Infinity": "https://images-na.ssl-images-amazon.com/images/P/0143121359.01.LZZZZZZZ.jpg",
+  "Human Compatible": "https://images-na.ssl-images-amazon.com/images/P/0525558632.01.LZZZZZZZ.jpg",
+  "Made in Japan": "https://images-na.ssl-images-amazon.com/images/P/0451151712.01.LZZZZZZZ.jpg",
+  "On Courage": "https://images-na.ssl-images-amazon.com/images/P/006349194X.01.LZZZZZZZ.jpg",
+  "A Fabulous Debt": "https://images-na.ssl-images-amazon.com/images/P/0593719182.01.LZZZZZZZ.jpg",
+  "War and Peace and War": "https://images-na.ssl-images-amazon.com/images/P/0452288193.01.LZZZZZZZ.jpg",
+  "End Times": "https://images-na.ssl-images-amazon.com/images/P/0593490509.01.LZZZZZZZ.jpg",
 };

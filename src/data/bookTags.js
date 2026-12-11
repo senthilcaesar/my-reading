@@ -281,4 +281,11 @@ export const bookTags = {
   "The AGI Chronicles": ["AGI", "OpenAI", "Anthropic", "DeepMind"],
   "Empire of AI": ["OpenAI", "Sam Altman", "Tech Industry", "AI"],
   "The Eureka Machine": ["AI", "Science", "Discovery", "Superintelligence"],
+  "The Beginning of Infinity": ["Philosophy of Science", "Knowledge", "Progress", "Epistemology"],
+  "Human Compatible": ["AI Safety", "AI", "Ethics", "Superintelligence"],
+  "Made in Japan": ["Sony", "Japan", "Entrepreneurship", "Memoir"],
+  "On Courage": ["Courage", "Dissent", "Democracy", "Activism"],
+  "A Fabulous Debt": ["Bonds", "Finance", "Economic History", "Debt"],
+  "War and Peace and War": ["Empires", "History", "Cliodynamics", "Cooperation"],
+  "End Times": ["Elites", "Inequality", "Political Instability", "Cliodynamics"],
 };
