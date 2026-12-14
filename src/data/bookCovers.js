@@ -1224,4 +1224,10 @@ export const bookCovers = {
   "A Fabulous Debt": "https://images-na.ssl-images-amazon.com/images/P/0593719182.01.LZZZZZZZ.jpg",
   "War and Peace and War": "https://images-na.ssl-images-amazon.com/images/P/0452288193.01.LZZZZZZZ.jpg",
   "End Times": "https://images-na.ssl-images-amazon.com/images/P/0593490509.01.LZZZZZZZ.jpg",
+  "Change Your Questions, Change Your Life": "https://images-na.ssl-images-amazon.com/images/P/B0FJDSYF5V.01.LZZZZZZZ.jpg",
+  "War Is a Force That Gives Us Meaning": "https://images-na.ssl-images-amazon.com/images/P/1610393597.01.LZZZZZZZ.jpg",
+  "London Falling": "https://images-na.ssl-images-amazon.com/images/P/B0FH1N9QSC.01.LZZZZZZZ.jpg",
+  "Adrift in the South": "https://images-na.ssl-images-amazon.com/images/P/1738536262.01.LZZZZZZZ.jpg",
+  "How Asia Works": "https://images-na.ssl-images-amazon.com/images/P/0802121322.01.LZZZZZZZ.jpg",
+  "Inferior": "https://images-na.ssl-images-amazon.com/images/P/0807010030.01.LZZZZZZZ.jpg",
 };

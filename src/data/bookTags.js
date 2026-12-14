@@ -288,4 +288,10 @@ export const bookTags = {
   "A Fabulous Debt": ["Bonds", "Finance", "Economic History", "Debt"],
   "War and Peace and War": ["Empires", "History", "Cliodynamics", "Cooperation"],
   "End Times": ["Elites", "Inequality", "Political Instability", "Cliodynamics"],
+  "Change Your Questions, Change Your Life": ["Question Thinking", "Leadership", "Coaching", "Mindset"],
+  "War Is a Force That Gives Us Meaning": ["War", "Journalism", "Meaning", "Nationalism"],
+  "London Falling": ["True Crime", "London", "Dirty Money", "Parenting"],
+  "Adrift in the South": ["Migrant Workers", "China", "Factories", "Memoir"],
+  "How Asia Works": ["Development Economics", "East Asia", "Land Reform", "Industrial Policy"],
+  "Inferior": ["Women", "Gender", "Science", "Sexism"],
 };
