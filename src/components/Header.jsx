@@ -13,10 +13,9 @@ import {
   InputLeftElement,
   InputRightElement,
 } from '@chakra-ui/react';
-import { Moon, Sun, Code, Search, X, Info, BookOpen } from 'lucide-react';
+import { Moon, Sun, Search, X, Info, BookOpen } from 'lucide-react';
 import { memo, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import TechStackModal from './TechStackModal';
 import AboutModal from './AboutModal';
 import ReadingBenefitsDrawer from './ReadingBenefitsDrawer';
 import OpenLibraryBadge from './OpenLibraryBadge';
@@ -25,7 +24,6 @@ const MotionBox = motion(Box);
 
 function Header({ bookCount, showSearch, searchQuery, onSearchChange, onReset }) {
   const { colorMode, toggleColorMode } = useColorMode();
-  const { isOpen, onOpen, onClose } = useDisclosure();
   const about = useDisclosure();
   const benefits = useDisclosure();
   const [scrolled, setScrolled] = useState(false);
@@ -220,33 +218,6 @@ function Header({ bookCount, showSearch, searchQuery, onSearchChange, onReset })
               <Text display={{ base: 'none', md: 'inline' }}>About</Text>
             </Button>
 
-                        {/* Tech Stack — text label on md+, icon-only on sm, hidden on base */}
-            <Button
-              onClick={onOpen}
-              leftIcon={<Icon as={Code} boxSize={{ base: 3.5, sm: 4 }} />}
-              variant="ghost"
-              size="sm"
-              borderRadius="full"
-              bg={pillBg}
-              borderWidth="1px"
-              borderColor="borderPrimary"
-              color="textSecondary"
-              fontSize="xs"
-              fontWeight="medium"
-              px={{ base: 2, sm: 3 }}
-              transition="all 0.3s"
-              _hover={{
-                shadow: 'lg',
-                transform: 'translateY(-1px)',
-                borderColor: 'accentPrimary',
-                color: 'accentPrimary',
-                bg: colorMode === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(176,141,87,0.08)',
-              }}
-              display={{ base: 'none', sm: 'flex' }}
-            >
-              <Text display={{ base: 'none', md: 'inline' }}>Tech Stack</Text>
-            </Button>
-
             {/* Theme Toggle */}
             <Flex
               as="button"
@@ -293,7 +264,6 @@ function Header({ bookCount, showSearch, searchQuery, onSearchChange, onReset })
 
       <ReadingBenefitsDrawer isOpen={benefits.isOpen} onClose={benefits.onClose} />
       <AboutModal isOpen={about.isOpen} onClose={about.onClose} />
-      <TechStackModal isOpen={isOpen} onClose={onClose} />
     </>
   );
 }
