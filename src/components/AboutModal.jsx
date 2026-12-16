@@ -1,14 +1,15 @@
 import {
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
-  ModalBody,
-  ModalCloseButton,
+  Drawer,
+  DrawerBody,
+  DrawerCloseButton,
+  DrawerContent,
+  DrawerOverlay,
+  Heading,
   Text,
   VStack,
-  Box,
 } from '@chakra-ui/react';
+
+const SERIF = `'Lora', Georgia, 'Times New Roman', serif`;
 
 const paragraphs = [
   'I want to experience the many different things and perspectives that life has to offer on this Earth. But I am constrained by time, mobility, work, and money.',
@@ -18,38 +19,61 @@ const paragraphs = [
 
 export default function AboutModal({ isOpen, onClose }) {
   return (
-    <Modal isOpen={isOpen} onClose={onClose} isCentered size="lg" motionPreset="slideInBottom">
-      <ModalOverlay bg="blackAlpha.500" backdropFilter="blur(6px)" />
-      <ModalContent
+    <Drawer isOpen={isOpen} onClose={onClose} placement="right" size="md">
+      <DrawerOverlay bg="blackAlpha.500" backdropFilter="blur(4px)" />
+      <DrawerContent
         bg="bg"
         color="textPrimary"
-        borderWidth="1px"
+        borderLeftWidth="1px"
         borderColor="borderPrimary"
-        borderRadius="2xl"
-        mx={4}
-        overflow="hidden"
+        maxW={{ base: '100vw', sm: '34rem' }}
+        h="100dvh"
+        maxH="100dvh"
+        overflowY="auto"
+        overscrollBehavior="contain"
+        boxShadow="-12px 0 40px rgba(0, 0, 0, 0.18)"
       >
-        <Box h="3px" bgGradient="linear(to-r, transparent, accentPrimary, transparent)" />
-        <ModalHeader
-          fontFamily="'Rye', serif"
-          fontWeight="400"
-          fontSize="2xl"
-          letterSpacing="0.04em"
-          pt={6}
-        >
-          Why I read
-        </ModalHeader>
-        <ModalCloseButton color="textSecondary" top={5} />
-        <ModalBody pb={8}>
-          <VStack align="stretch" spacing={4}>
+        <DrawerCloseButton
+          top={4}
+          right={5}
+          zIndex={2}
+          borderRadius="none"
+          color="textSecondary"
+          _hover={{ bg: 'surfaceHover', color: 'textPrimary' }}
+        />
+
+        <DrawerBody px={{ base: 6, sm: 10 }} pt={10} pb={12}>
+          <Heading
+            as="h2"
+            fontFamily="'Rye', serif"
+            fontWeight="400"
+            fontSize={{ base: '20px', sm: '24px' }}
+            lineHeight="1.25"
+            letterSpacing={{ base: '0.02em', md: '0.04em' }}
+            color="textPrimary"
+            pr={8}
+            pb={5}
+            borderBottomWidth="1px"
+            borderBottomColor="textPrimary"
+          >
+            Why I read
+          </Heading>
+
+          <VStack align="stretch" spacing={5} pt={6}>
             {paragraphs.map((p) => (
-              <Text key={p} fontFamily="'Lora', serif" fontSize="md" lineHeight="1.8" color="textPrimary">
+              <Text
+                key={p}
+                fontFamily={SERIF}
+                fontSize={{ base: '17px', sm: '18px' }}
+                lineHeight="1.8"
+                color="textPrimary"
+              >
                 {p}
               </Text>
             ))}
           </VStack>
-        </ModalBody>
-      </ModalContent>
-    </Modal>
+        </DrawerBody>
+      </DrawerContent>
+    </Drawer>
   );
 }
