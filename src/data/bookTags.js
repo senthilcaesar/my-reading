@@ -294,4 +294,6 @@ export const bookTags = {
   "Adrift in the South": ["Migrant Workers", "China", "Factories", "Memoir"],
   "How Asia Works": ["Development Economics", "East Asia", "Land Reform", "Industrial Policy"],
   "Inferior": ["Women", "Gender", "Science", "Sexism"],
+  "Real Self-Care": ["Self-Care", "Wellness", "Women", "Boundaries"],
+  "Make Work Work": ["Leadership", "Burnout", "Employee Engagement", "Management"],
 };

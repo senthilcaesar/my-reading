@@ -1230,4 +1230,6 @@ export const bookCovers = {
   "Adrift in the South": "https://images-na.ssl-images-amazon.com/images/P/1738536262.01.LZZZZZZZ.jpg",
   "How Asia Works": "https://images-na.ssl-images-amazon.com/images/P/0802121322.01.LZZZZZZZ.jpg",
   "Inferior": "https://images-na.ssl-images-amazon.com/images/P/0807010030.01.LZZZZZZZ.jpg",
+  "Real Self-Care": "https://images-na.ssl-images-amazon.com/images/P/0593489721.01.LZZZZZZZ.jpg",
+  "Make Work Work": "https://images-na.ssl-images-amazon.com/images/P/B0GK6VDP8D.01.LZZZZZZZ.jpg",
 };
