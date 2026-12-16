@@ -90,7 +90,8 @@ export default function ReadingBenefitsDrawer({ isOpen, onClose }) {
                   fontStyle="italic"
                   fontSize={{ base: '16px', sm: '17px' }}
                   color="textSecondary"
-                  w="26px"
+                  minW="34px"
+                  whiteSpace="nowrap"
                   flexShrink={0}
                   sx={{ fontVariantNumeric: 'tabular-nums' }}
                 >
@@ -107,16 +108,6 @@ export default function ReadingBenefitsDrawer({ isOpen, onClose }) {
               </Flex>
             ))}
           </Box>
-
-          <Text
-            mt={5}
-            textAlign="right"
-            fontSize="12px"
-            color="textSecondary"
-            aria-hidden
-          >
-            &#9632;
-          </Text>
         </DrawerBody>
       </DrawerContent>
     </Drawer>
