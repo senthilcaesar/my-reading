@@ -161,6 +161,32 @@ const theme = extendTheme({
         default: '#dbe5d0',
         _dark: 'rgba(166,209,137,0.2)',
       },
+      // Library card in ReadingBenefitsDrawer: the desk, the card and its ruling, and the
+      // stamp ink. The card stays pale in dark mode, so its ink stays dark.
+      deskWood: {
+        default: '#80593c',
+        _dark: '#4a3427',
+      },
+      cardStock: {
+        default: '#f8f0da',
+        _dark: '#efe5cb',
+      },
+      cardText: {
+        default: '#2b241c',
+        _dark: '#2b241c',
+      },
+      cardInk: {
+        default: '#233c8c',
+        _dark: '#233c8c',
+      },
+      cardRule: {
+        default: '#b9c6cc',
+        _dark: '#b1bdc0',
+      },
+      cardMargin: {
+        default: '#a3392f',
+        _dark: '#a3392f',
+      },
       accentGreen: {
         default: '#1c4c36',
         _dark: '#266144',

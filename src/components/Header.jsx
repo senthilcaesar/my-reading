@@ -13,11 +13,12 @@ import {
   InputLeftElement,
   InputRightElement,
 } from '@chakra-ui/react';
-import { Moon, Sun, Code, Search, X, Info } from 'lucide-react';
+import { Moon, Sun, Code, Search, X, Info, BookOpen } from 'lucide-react';
 import { memo, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import TechStackModal from './TechStackModal';
 import AboutModal from './AboutModal';
+import ReadingBenefitsDrawer from './ReadingBenefitsDrawer';
 import OpenLibraryBadge from './OpenLibraryBadge';
 
 const MotionBox = motion(Box);
@@ -26,6 +27,7 @@ function Header({ bookCount, showSearch, searchQuery, onSearchChange, onReset })
   const { colorMode, toggleColorMode } = useColorMode();
   const { isOpen, onOpen, onClose } = useDisclosure();
   const about = useDisclosure();
+  const benefits = useDisclosure();
   const [scrolled, setScrolled] = useState(false);
   // The compact search replaces the title once the page's own search box has
   // scrolled away (App hands the cursor back to that box when it returns).
@@ -162,6 +164,34 @@ function Header({ bookCount, showSearch, searchQuery, onSearchChange, onReset })
 
           {/* Right — Controls */}
           <Flex align="center" gap={{ base: 1.5, sm: 2 }} flexShrink={0}>
+            {/* Click me (reading benefits drawer) — text label on lg+, icon-only on md, hidden below so the title keeps its room */}
+            <Button
+              onClick={benefits.onOpen}
+              aria-label="Click me"
+              leftIcon={<Icon as={BookOpen} boxSize={4} />}
+              variant="ghost"
+              size="sm"
+              borderRadius="full"
+              bg={pillBg}
+              borderWidth="1px"
+              borderColor="borderPrimary"
+              color="textSecondary"
+              fontSize="xs"
+              fontWeight="medium"
+              px={3}
+              transition="all 0.3s"
+              _hover={{
+                shadow: 'lg',
+                transform: 'translateY(-1px)',
+                borderColor: 'accentPrimary',
+                color: 'accentPrimary',
+                bg: colorMode === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(176,141,87,0.08)',
+              }}
+              display={{ base: 'none', md: 'flex' }}
+            >
+              <Text display={{ base: 'none', lg: 'inline' }}>Click me</Text>
+            </Button>
+
             {/* About — text label on md+, icon-only on sm, hidden on base */}
             <Button
               onClick={about.onOpen}
@@ -261,6 +291,7 @@ function Header({ bookCount, showSearch, searchQuery, onSearchChange, onReset })
         />
       </Box>
 
+      <ReadingBenefitsDrawer isOpen={benefits.isOpen} onClose={benefits.onClose} />
       <AboutModal isOpen={about.isOpen} onClose={about.onClose} />
       <TechStackModal isOpen={isOpen} onClose={onClose} />
     </>

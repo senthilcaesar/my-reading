@@ -44,6 +44,7 @@ src/
 │   ├── BookCard.jsx             # Individual card + HighlightText component; exports getCategoryStyles
 │   ├── BookDetailDrawer.jsx     # Right-side Chakra Drawer with full book details + "Visit Link" button
 │   ├── NoResults.jsx            # Empty state: says what didn't match; Show all matches / Ask the Library about "…" / Clear
+│   ├── ReadingBenefitsDrawer.jsx # Right-side drawer: ten benefits of reading (header "Click me" button)
 │   ├── TechStackModal.jsx       # Chakra Modal listing the tech stack
 │   └── BooksTableModal.jsx      # Export → "View as table": the CSV as a dataframe-style table
 │
@@ -193,6 +194,7 @@ csvString.js  →  parsedBooks.js  →  App.jsx (booksList state)
 - Shrinks padding on scroll (`scrolled` state via `window.scrollY`)
 - Animated amber underline expands on scroll
 - "About" button (left of Tech Stack) opens `AboutModal.jsx`, a short "Why I read" note in Lora
+- "Click me" button (left of About) opens `ReadingBenefitsDrawer.jsx`, a right-side drawer listing ten benefits of reading: a library card on a wooden desk, with each benefit stamped onto its ruled lines in turn (Framer Motion, about 5 s; `deskWood`/`card*` tokens; Rye heading, Special Elite stamps; reduced motion shows the finished card)
 - Theme toggle (Moon/Sun) + Tech Stack modal trigger
 
 ### `NowReadingTag.jsx`
