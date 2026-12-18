@@ -1232,4 +1232,6 @@ export const bookCovers = {
   "Inferior": "https://images-na.ssl-images-amazon.com/images/P/0807010030.01.LZZZZZZZ.jpg",
   "Real Self-Care": "https://images-na.ssl-images-amazon.com/images/P/0593489721.01.LZZZZZZZ.jpg",
   "Make Work Work": "https://images-na.ssl-images-amazon.com/images/P/B0GK6VDP8D.01.LZZZZZZZ.jpg",
+  "The Man Who Knew": "https://images-na.ssl-images-amazon.com/images/P/0143111094.01.LZZZZZZZ.jpg",
+  "The Power Law": "https://images-na.ssl-images-amazon.com/images/P/0141988940.01.LZZZZZZZ.jpg",
 };

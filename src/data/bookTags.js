@@ -296,4 +296,6 @@ export const bookTags = {
   "Inferior": ["Women", "Gender", "Science", "Sexism"],
   "Real Self-Care": ["Self-Care", "Wellness", "Women", "Boundaries"],
   "Make Work Work": ["Leadership", "Burnout", "Employee Engagement", "Management"],
+  "The Man Who Knew": ["Alan Greenspan", "Federal Reserve", "Economics", "Biography"],
+  "The Power Law": ["Venture Capital", "Startups", "Silicon Valley", "Finance"],
 };
