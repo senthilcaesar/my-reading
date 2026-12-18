@@ -161,31 +161,42 @@ const theme = extendTheme({
         default: '#dbe5d0',
         _dark: 'rgba(166,209,137,0.2)',
       },
-      // Library card in ReadingBenefitsDrawer: the desk, the card and its ruling, and the
-      // stamp ink. The card stays pale in dark mode, so its ink stays dark.
-      deskWood: {
-        default: '#80593c',
+      // Signpost in ReadingBenefitsDrawer: one soft paint per plank (signPlank.1 …
+      // signPlank.10, each at least 4.5:1 against signText in its mode), the nails, the
+      // dark lettering, and the pole.
+      signPlank: {
+        1: { default: '#e3b5ab', _dark: '#b59088' }, // dusty rose
+        2: { default: '#b9cfae', _dark: '#94a58b' }, // sage
+        3: { default: '#b4c2dd', _dark: '#909bb0' }, // periwinkle
+        4: { default: '#f0dc96', _dark: '#c0b078' }, // yellow
+        5: { default: '#cdb6d0', _dark: '#a491a6' }, // lavender
+        6: { default: '#a8d3d6', _dark: '#86a8ab' }, // sea blue
+        7: { default: '#f2c193', _dark: '#c19a75' }, // orange
+        8: { default: '#c3c9d1', _dark: '#9ca0a7' }, // slate
+        9: { default: '#c8e2a8', _dark: '#a0b486' }, // light green
+        10: { default: '#d6bc9c', _dark: '#ab967c' }, // tan
+      },
+      // Stone block the post stands in: a cool slate grey, set against the warm brown pole.
+      signBase: {
+        default: '#7c8791',
+        _dark: '#4b545c',
+      },
+      // Barely-there edge round each plank.
+      signPlankBorder: {
+        default: 'rgba(58,44,30,0.2)',
+        _dark: 'rgba(255,255,255,0.14)',
+      },
+      signWoodEdge: {
+        default: '#6f4628',
+        _dark: '#3f2a1b',
+      },
+      signText: {
+        default: '#3a2c1e',
+        _dark: '#2a1f14',
+      },
+      signPole: {
+        default: '#6b4a2f',
         _dark: '#4a3427',
-      },
-      cardStock: {
-        default: '#f8f0da',
-        _dark: '#efe5cb',
-      },
-      cardText: {
-        default: '#2b241c',
-        _dark: '#2b241c',
-      },
-      cardInk: {
-        default: '#233c8c',
-        _dark: '#233c8c',
-      },
-      cardRule: {
-        default: '#b9c6cc',
-        _dark: '#b1bdc0',
-      },
-      cardMargin: {
-        default: '#a3392f',
-        _dark: '#a3392f',
       },
       accentGreen: {
         default: '#1c4c36',
