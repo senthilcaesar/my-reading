@@ -298,4 +298,9 @@ export const bookTags = {
   "Make Work Work": ["Leadership", "Burnout", "Employee Engagement", "Management"],
   "The Man Who Knew": ["Alan Greenspan", "Federal Reserve", "Economics", "Biography"],
   "The Power Law": ["Venture Capital", "Startups", "Silicon Valley", "Finance"],
+  "Leftover in China": ["China", "Women", "Marriage", "One-Child Policy"],
+  "Young China": ["China", "Youth", "Generations", "Society"],
+  "Street of Eternal Happiness": ["Shanghai", "China", "Urban Life", "Reportage"],
+  "The Souls of China": ["China", "Religion", "Spirituality", "Society"],
+  "Strange Stones": ["Essays", "China", "Reportage", "Travel"],
 };

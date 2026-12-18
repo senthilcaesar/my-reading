@@ -1234,4 +1234,9 @@ export const bookCovers = {
   "Make Work Work": "https://images-na.ssl-images-amazon.com/images/P/B0GK6VDP8D.01.LZZZZZZZ.jpg",
   "The Man Who Knew": "https://images-na.ssl-images-amazon.com/images/P/0143111094.01.LZZZZZZZ.jpg",
   "The Power Law": "https://images-na.ssl-images-amazon.com/images/P/0141988940.01.LZZZZZZZ.jpg",
+  "Leftover in China": "https://images-na.ssl-images-amazon.com/images/P/0393254631.01.LZZZZZZZ.jpg",
+  "Young China": "https://images-na.ssl-images-amazon.com/images/P/1250078814.01.LZZZZZZZ.jpg",
+  "Street of Eternal Happiness": "https://images-na.ssl-images-amazon.com/images/P/0553418106.01.LZZZZZZZ.jpg",
+  "The Souls of China": "https://images-na.ssl-images-amazon.com/images/P/0804173397.01.LZZZZZZZ.jpg",
+  "Strange Stones": "https://images-na.ssl-images-amazon.com/images/P/0062206230.01.LZZZZZZZ.jpg",
 };

@@ -121,8 +121,12 @@ export const bookRecommendations = {
     note: 'Recommended by Senthil Palanivelu',
   },
   'Factory Girls': {
-    recommender: 'Senthil Palanivelu',
-    note: 'Recommended by Senthil Palanivelu',
+    recommender: ['Senthil Palanivelu', 'Leslie T. Chang'],
+    note: 'Recommended by Senthil Palanivelu and Leslie T. Chang',
+  },
+  'Egyptian Made': {
+    recommender: 'Leslie T. Chang',
+    note: 'Recommended by Leslie T. Chang',
   },
   'How to Change the World': {
     recommender: 'Senthil Palanivelu',
@@ -145,8 +149,8 @@ export const bookRecommendations = {
     note: 'Recommended by Senthil Palanivelu',
   },
   'Oracle Bones': {
-    recommender: 'Senthil Palanivelu',
-    note: 'Recommended by Senthil Palanivelu',
+    recommender: ['Senthil Palanivelu', 'Leslie T. Chang'],
+    note: 'Recommended by Senthil Palanivelu and Leslie T. Chang',
   },
   'Evicted: Poverty and Profit in the American City': {
     recommender: 'Senthil Palanivelu',
@@ -363,5 +367,25 @@ export const bookRecommendations = {
   "The Beginning of Infinity": {
     recommender: 'Demis Hassabis',
     note: 'Recommended by Demis Hassabis',
+  },
+  "Leftover in China": {
+    recommender: 'Leslie T. Chang',
+    note: 'Recommended by Leslie T. Chang',
+  },
+  "Young China": {
+    recommender: 'Leslie T. Chang',
+    note: 'Recommended by Leslie T. Chang',
+  },
+  "Street of Eternal Happiness": {
+    recommender: 'Leslie T. Chang',
+    note: 'Recommended by Leslie T. Chang',
+  },
+  "The Souls of China": {
+    recommender: 'Leslie T. Chang',
+    note: 'Recommended by Leslie T. Chang',
+  },
+  "Strange Stones": {
+    recommender: 'Leslie T. Chang',
+    note: 'Recommended by Leslie T. Chang',
   },
 };
