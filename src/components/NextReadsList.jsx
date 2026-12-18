@@ -24,7 +24,9 @@ const itemVariants = {
 };
 
 
-export default function NextReadsList({ books, onSelect }) {
+// Also lists "More by …" in the drawer, where showAuthor={false} drops the
+// repeated author name.
+export default function NextReadsList({ books, onSelect, showAuthor = true }) {
   const reduceMotion = useReducedMotion();
 
   return (
@@ -71,9 +73,11 @@ export default function NextReadsList({ books, onSelect }) {
               >
                 {book.title}
               </Box>
-              <Box as="span" color="textSecondary" fontSize="xs" ml={2}>
-                {book.author}
-              </Box>
+              {showAuthor && (
+                <Box as="span" color="textSecondary" fontSize="xs" ml={2}>
+                  {book.author}
+                </Box>
+              )}
             </Text>
           </MotionItem>
         </li>

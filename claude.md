@@ -229,6 +229,7 @@ csvString.js  →  parsedBooks.js  →  App.jsx (booksList state)
 
 - Chakra `<Drawer placement="right">` rendered once in `App.jsx`; `selectedBook` state + `useDisclosure` control it
 - Shows category badge, title, author, tags, full summary; footer has Close + "Visit Link" (external)
+- Each author name in "by …" is a button: it expands a "More by <author> on the shelf" list under it (the author's other books, A–Z, via `NextReadsList` with `showAuthor={false}`); clicking one opens it in the stacked drawer. Co-authors ("A and B", "A & B", "A, B") are separate buttons. `src/utils/authors.js` splits names and matches them ignoring case, accents and punctuation, so "Henry A Kissinger" = "Henry A. Kissinger"
 - "Recommended by …" card uses the dusty-blue `recBg`/`recBorder` tokens (complements the orange accents)
 - A book can have several recommenders: in `recommendations.js` set `recommender` to an array. `parsedBooks.js` exposes `recommenderList` (used by the People's Picks filter, so the book shows under each name) and `recommender`, the names joined with "and" (used for display, search, CSV export and embeddings)
 - An optional `readingNote` (set in `recommendations.js`, e.g. who suggested the book) shows under the cover in a yellow callout (`noteBg`/`noteBorder`/`noteIcon` tokens) with a notebook icon; an optional `readingNotePoints` array is listed as bullets under it

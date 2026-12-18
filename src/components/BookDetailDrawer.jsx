@@ -18,11 +18,12 @@ import {
   WrapItem,
 } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
-import { ExternalLink, FileText, NotebookPen, ThumbsUp } from "lucide-react";
-import { motion } from "framer-motion";
+import { ChevronDown, ExternalLink, FileText, NotebookPen, ThumbsUp } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { getCategoryStyles } from "../utils/categoryStyles";
 import { books } from "../data/parsedBooks";
 import NextReadsList from "./NextReadsList";
+import { getBooksByAuthor, splitAuthors } from "../utils/authors";
 
 const booksByTitle = new Map(books.map((b) => [b.title, b]));
 
@@ -45,8 +46,16 @@ export default function BookDetailDrawer({ book, isOpen, onClose }) {
   const [picked, setPicked] = useState(null);
   const nextBook = isOpen && picked && picked.fromId === book?.id ? picked.book : null;
   const setNextBook = (next) => setPicked(next ? { fromId: book.id, book: next } : null);
+  // Clicking an author's name opens "More by …" under it. Like `picked`, it
+  // belongs to the book it was opened on, so it closes when the book changes.
+  const [openAuthor, setOpenAuthor] = useState(null);
+  const shownAuthor = openAuthor && openAuthor.fromId === book?.id ? openAuthor.name : null;
+  const toggleAuthor = (name) =>
+    setOpenAuthor(shownAuthor === name ? null : { fromId: book.id, name });
+  const reduceMotion = useReducedMotion();
   const handleClose = () => {
     setPicked(null);
+    setOpenAuthor(null);
     onClose();
   };
 
@@ -65,6 +74,13 @@ export default function BookDetailDrawer({ book, isOpen, onClose }) {
   if (!book) return null;
 
   const nextReads = book.nextReads.map((title) => booksByTitle.get(title)).filter(Boolean);
+
+  const authorParts = splitAuthors(book.author);
+  const moreByAuthor = shownAuthor
+    ? getBooksByAuthor(shownAuthor)
+        .filter((b) => b.id !== book.id)
+        .sort((a, b) => a.title.localeCompare(b.title))
+    : [];
 
   const categoryStyles = getCategoryStyles(book.category);
   const tags = book.tags;
@@ -133,8 +149,86 @@ export default function BookDetailDrawer({ book, isOpen, onClose }) {
             {book.title}
           </Heading>
           <Text color="textSecondary" fontSize="md" fontStyle="italic" mt={1}>
-            by {book.author}
+            by{" "}
+            {authorParts.map((part, i) =>
+              part.isName ? (
+                <Box
+                  key={i}
+                  as="button"
+                  type="button"
+                  onClick={() => toggleAuthor(part.text)}
+                  aria-expanded={shownAuthor === part.text}
+                  aria-controls="more-by-author"
+                  title={`Show all books by ${part.text}`}
+                  display="inline-flex"
+                  alignItems="center"
+                  gap={0.5}
+                  fontStyle="italic"
+                  color={shownAuthor === part.text ? "accentPrimary" : "textSecondary"}
+                  textDecoration="underline"
+                  textDecorationStyle="dotted"
+                  textDecorationColor="accentPrimary"
+                  textUnderlineOffset="3px"
+                  borderRadius="sm"
+                  transition="color 0.2s"
+                  _hover={{ color: "accentPrimary", textDecorationStyle: "solid" }}
+                  _focusVisible={{ outline: "2px solid", outlineColor: "accentPrimary", outlineOffset: "2px" }}
+                >
+                  {part.text}
+                  <Box
+                    as="span"
+                    display="inline-flex"
+                    transition="transform 0.2s"
+                    transform={shownAuthor === part.text ? "rotate(180deg)" : undefined}
+                  >
+                    <ChevronDown size={14} />
+                  </Box>
+                </Box>
+              ) : (
+                <span key={i}>{part.text}</span>
+              )
+            )}
           </Text>
+
+          <AnimatePresence initial={false}>
+            {shownAuthor && (
+              <MotionBox
+                key={shownAuthor}
+                id="more-by-author"
+                overflow="hidden"
+                initial={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                animate={reduceMotion ? { opacity: 1 } : { height: "auto", opacity: 1 }}
+                exit={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+              >
+                <Box
+                  mt={3}
+                  p={4}
+                  bg="surface"
+                  borderWidth="1px"
+                  borderColor="borderPrimary"
+                  borderRadius="xl"
+                  fontFamily="'Inter', sans-serif"
+                >
+                  <Text
+                    fontSize="xs"
+                    fontWeight="semibold"
+                    textTransform="uppercase"
+                    letterSpacing="wider"
+                    color="textSecondary"
+                    mb={moreByAuthor.length > 0 ? 2.5 : 0}
+                  >
+                    {moreByAuthor.length > 0
+                      ? `More by ${shownAuthor} on the shelf (${moreByAuthor.length})`
+                      : `This is the only book by ${shownAuthor} on the shelf`}
+                  </Text>
+                  {moreByAuthor.length > 0 && (
+                    <NextReadsList books={moreByAuthor} onSelect={setNextBook} showAuthor={false} />
+                  )}
+                </Box>
+              </MotionBox>
+            )}
+          </AnimatePresence>
 
           {book.link && (
             <Button
