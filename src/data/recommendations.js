@@ -388,4 +388,24 @@ export const bookRecommendations = {
     recommender: 'Leslie T. Chang',
     note: 'Recommended by Leslie T. Chang',
   },
+  "Personal History: A Memoir": {
+    recommender: 'Bob Woodward',
+    note: 'Recommended by Bob Woodward',
+  },
+  "Chasing History": {
+    recommender: 'Bob Woodward',
+    note: 'Recommended by Bob Woodward',
+  },
+  "Secrets": {
+    recommender: 'Bob Woodward',
+    note: 'Recommended by Bob Woodward',
+  },
+  "Rage": {
+    recommender: 'Bob Woodward',
+    note: 'Recommended by Bob Woodward',
+  },
+  "All the President's Men": {
+    recommender: 'Bob Woodward',
+    note: 'Recommended by Bob Woodward',
+  },
 };

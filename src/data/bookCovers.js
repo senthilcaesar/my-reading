@@ -1239,4 +1239,8 @@ export const bookCovers = {
   "Street of Eternal Happiness": "https://images-na.ssl-images-amazon.com/images/P/0553418106.01.LZZZZZZZ.jpg",
   "The Souls of China": "https://images-na.ssl-images-amazon.com/images/P/0804173397.01.LZZZZZZZ.jpg",
   "Strange Stones": "https://images-na.ssl-images-amazon.com/images/P/0062206230.01.LZZZZZZZ.jpg",
+  "Chasing History": "https://images-na.ssl-images-amazon.com/images/P/1250869897.01.LZZZZZZZ.jpg",
+  "Secrets": "https://images-na.ssl-images-amazon.com/images/P/1668008238.01.LZZZZZZZ.jpg",
+  "Watergate": "https://images-na.ssl-images-amazon.com/images/P/198213917X.01.LZZZZZZZ.jpg",
+  "Rage": "https://images-na.ssl-images-amazon.com/images/P/1982131748.01.LZZZZZZZ.jpg",
 };

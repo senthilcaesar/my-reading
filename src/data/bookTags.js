@@ -303,4 +303,8 @@ export const bookTags = {
   "Street of Eternal Happiness": ["Shanghai", "China", "Urban Life", "Reportage"],
   "The Souls of China": ["China", "Religion", "Spirituality", "Society"],
   "Strange Stones": ["Essays", "China", "Reportage", "Travel"],
+  "Chasing History": ["Journalism", "Memoir", "Newsroom", "1960s America"],
+  "Secrets": ["Journalism", "Memoir", "Watergate", "Investigative Reporting"],
+  "Watergate": ["Watergate", "Richard Nixon", "US Politics", "History"],
+  "Rage": ["Donald Trump", "Presidency", "US Politics", "Journalism"],
 };
