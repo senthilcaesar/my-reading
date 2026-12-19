@@ -250,6 +250,19 @@ export default function AskDrawer({ isOpen, onClose, books, onSelectBook, reques
     };
   }, []);
 
+  // Lock the page ourselves instead of using Chakra's scroll lock: Chakra's lock
+  // blocks wheel and touch scrolling everywhere outside this drawer, including the
+  // book drawer opened on top of it from a result, which then couldn't scroll.
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = 'hidden';
+    return () => {
+      root.style.overflow = previous;
+    };
+  }, [isOpen]);
+
   const handleClose = useCallback(() => {
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
@@ -476,7 +489,7 @@ export default function AskDrawer({ isOpen, onClose, books, onSelectBook, reques
   const motionDuration = reduceMotion ? 0 : 0.2;
 
   return (
-    <Drawer isOpen={isOpen} onClose={handleClose} placement="right" autoFocus={false}>
+    <Drawer isOpen={isOpen} onClose={handleClose} placement="right" autoFocus={false} blockScrollOnMount={false}>
       <DrawerOverlay bg="blackAlpha.500" />
       <DrawerContent
         bg="bg"
